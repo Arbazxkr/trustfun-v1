@@ -1,0 +1,86 @@
+[
+  {
+    "q": "What is Trustfun?",
+    "a": "Trustfun is a decentralized token launchpad built on Solana, designed to help anyone create, trade, and grow memecoins or crypto projects instantly using a bonding curve AMM. It emphasizes trust, transparency, and real-time analytics."
+  },
+  {
+    "q": "What can I do on Trustfun?",
+    "a": "With Trustfun, you can: Launch your own token instantly (no code required), trade tokens using a bonding curve model, track live volume, liquidity, and charts, earn from referral programs, and access creator and admin tools."
+  },
+  {
+    "q": "Is it only for memecoins?",
+    "a": "While memecoins are a big focus, any project — community token, utility coin, or experimental crypto — can launch and manage tokens using Trustfun."
+  },
+  {
+    "q": "Do I need to know coding?",
+    "a": "Nope. Trustfun is fully no-code. Just connect your Solana wallet (like Phantom), fill in your token details, and launch."
+  },
+  {
+    "q": "How much does it cost to launch a token?",
+    "a": "Launching a token typically costs ~0.02 SOL (network fees). Trustfun charges no hidden platform fees. You only pay the blockchain cost."
+  },
+  {
+    "q": "What is the bonding curve AMM?",
+    "a": "It's an automated pricing model where early buyers get the token cheaper, price increases with demand, and sellers can exit anytime with fair returns. This replaces traditional liquidity pools with a more dynamic system."
+  },
+  {
+    "q": "How does the referral system work?",
+    "a": "Anyone can generate a referral link and earn a % of bonding curve fees from users who launch or trade tokens using that link."
+  },
+  {
+    "q": "Is Trustfun safe?",
+    "a": "No crypto platform can guarantee 100% safety. Trustfun uses transparent smart contracts and real-time analytics to reduce risk, but users should always do their own research and be cautious."
+  },
+  {
+    "q": "Is it 100% safe?",
+    "a": "No crypto platform is 100% safe. Trustfun is designed to minimize risk with transparency and analytics, but always do your own research and never invest more than you can afford to lose."
+  },
+  {
+    "q": "Is the trustscore 100% trustable?",
+    "a": "The Trust Score is an automated, data-driven metric designed to help you spot risky tokens. While it’s a useful guide, it’s not a guarantee—always combine it with your own research."
+  },
+  {
+    "q": "Which wallets are supported?",
+    "a": "We support all major Solana wallets including Phantom, Solflare, Backpack, Glow, and Ledger. Click 'Connect Wallet' to see the full list."
+  },
+  {
+    "q": "Can I launch multiple tokens?",
+    "a": "Yes, you can launch as many tokens as you like. Each token has its own chart, analytics, and trading interface."
+  },
+  {
+    "q": "How do I report a scam or rug token?",
+    "a": "Use the 'Report' button on any token page. If a token triggers multiple risk flags, it may be automatically flagged or hidden."
+  },
+  {
+    "q": "Where can I get updates?",
+    "a": "Follow us on Twitter/X: @Trustfun"
+  },
+  {
+    "q": "How do I buy a token?",
+    "a": "1. Connect your wallet using the 'Connect Wallet' button. 2. Browse or search for a token in the Explorer or Pulse page. 3. Click the 'Buy' button on the token card. 4. Enter the amount you want to purchase and confirm the transaction in your wallet. 5. After confirmation, the tokens will appear in your wallet."
+  },
+  {
+    "q": "What fees are involved when buying a token?",
+    "a": "A small trading fee is applied to each purchase. Part of this fee goes to the token creator, part to the platform, and (if applicable) to referrers. You will see the fee breakdown before confirming your purchase."
+  },
+  {
+    "q": "Is it safe to buy any token?",
+    "a": "Not all tokens are safe. Always do your own research before buying."
+  },
+  {
+    "q": "Why can't I buy a token?",
+    "a": "Possible reasons include: your wallet is not connected, insufficient funds, the token is flagged or restricted, or network congestion. Make sure your wallet is funded and try again."
+  },
+  {
+    "q": "What happens after I buy a token?",
+    "a": "After a successful purchase, the tokens will be sent to your connected wallet. You can view your holdings in your wallet app or in the Wallet Tracker page."
+  },
+  {
+    "q": "Can I sell my tokens later?",
+    "a": "Yes, you can sell your tokens at any time using the 'Sell' button on the token detail page, provided there is enough liquidity."
+  },
+  {
+    "q": "How do I check if a token is safe?",
+    "a": "Always do your own research and never invest more than you can afford to lose."
+  }
+]

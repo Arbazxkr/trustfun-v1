@@ -1,0 +1,8 @@
+/.next
+
+# Sentry Config File
+.env.sentry-build-plugin
+.vercel
+
+# Safe important files with private keys
+safe-important-files/

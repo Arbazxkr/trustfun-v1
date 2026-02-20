@@ -1,0 +1,37 @@
+FROM node:18-bullseye
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    curl \
+    pkg-config \
+    build-essential \
+    libssl-dev \
+    libudev-dev \
+    git \
+    wget \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Rust
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+ENV PATH="/root/.cargo/bin:${PATH}"
+
+# Update Rust and add components
+RUN rustup update stable
+RUN rustup component add rust-src
+
+# Configure git to use HTTPS instead of SSH
+RUN git config --global url."https://github.com/".insteadOf git@github.com:
+
+# Install Solana CLI first
+RUN sh -c "$(curl -sSfL https://release.solana.com/v1.18.12/install)"
+ENV PATH="/root/.local/share/solana/install/active_release/bin:${PATH}"
+
+# Install Anchor CLI using cargo (more reliable for building)
+RUN cargo install --git https://github.com/coral-xyz/anchor anchor-cli --locked
+
+# Set up workspace
+WORKDIR /project
+COPY . .
+
+# Default command
+CMD ["bash"] 

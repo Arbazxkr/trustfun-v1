@@ -1,0 +1,966 @@
+/* Import fonts */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables */
+:root {
+  --primary: #FFFFFF;
+  --accent: #8bfff1;
+  --secondary: #a855f7;
+  --background: #111;
+  --container: #181818;
+  --input: #222;
+  --border: #2F2F2F;
+  --text-main: #fff;
+  --text-muted: #A3A7B7;
+  /* Ensure rounded-* classes are not sharp by defining Tailwind radius var */
+  --radius: 0.5rem;
+}
+
+/* Base styles with GPU acceleration */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Rethink Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #0f0f0f;
+  color: #ffffff;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+/* Align with Vite reference base sizes */
+/* Enable global custom scrollbar */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  /* Use custom scrollbar instead of hiding */
+  scrollbar-width: auto;
+  scrollbar-color: #333 #0f0f0f;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: block;
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  /* padding effect */
+  background-clip: content-box;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+#__next {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* Hide scrollbars but keep scrollable */
+  -ms-overflow-style: none !important;
+  /* IE and Edge */
+  scrollbar-width: none !important;
+  /* Firefox */
+}
+
+#__next::-webkit-scrollbar {
+  display: none !important;
+  /* WebKit browsers */
+}
+
+/* Vite-era UI styles (restored) */
+.search-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 10px 40px 10px 16px;
+  outline: none;
+  transition: box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+  backdrop-filter: blur(6px);
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.search-input:focus {
+  border-color: #22d3ee;
+  /* cyan-400 */
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25), 0 0 20px rgba(34, 211, 238, 0.15);
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.token-card {
+  background: linear-gradient(180deg, rgba(12, 12, 12, 0.95) 0%, rgba(18, 18, 18, 0.95) 100%);
+  border: 1px solid rgba(153, 102, 255, 0.35);
+  border-radius: 16px;
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1), border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  /* GPU acceleration */
+  will-change: transform, box-shadow, border-color;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
+
+.token-card:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(153, 102, 255, 0.5);
+  box-shadow: 0 0 30px rgba(153, 102, 255, 0.2);
+}
+
+.btn-trade {
+  width: 100%;
+  background: linear-gradient(90deg, #7c3aed 0%, #ec4899 100%);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), 0 0 14px rgba(236, 72, 153, 0.25), 0 0 24px rgba(124, 58, 237, 0.15);
+  transition: filter 150ms cubic-bezier(0.4, 0, 0.2, 1), transform 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* GPU acceleration */
+  will-change: transform, filter, box-shadow;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
+
+.btn-trade:hover {
+  filter: brightness(1.08);
+  transform: translate3d(0, -1px, 0);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 0 18px rgba(236, 72, 153, 0.35), 0 0 30px rgba(124, 58, 237, 0.25);
+}
+
+/* Mobile viewport fix */
+@supports (-webkit-touch-callout: none) {
+  .min-h-screen {
+    min-height: -webkit-fill-available;
+  }
+}
+
+/* Custom scrollbar - Overrides global hide */
+.custom-scrollbar {
+  -ms-overflow-style: auto !important;
+  scrollbar-width: auto !important;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  display: block !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Gradient animation for modal border */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Ensure proper overflow for toasts */
+
+/* Ensure Next.js root allows overflow */
+#__next {
+  overflow: visible !important;
+}
+
+/* Sticky footer using flexbox */
+footer {
+  margin-top: auto;
+  /* Push footer to bottom */
+  flex-shrink: 0;
+  /* Don't shrink footer */
+}
+
+/* Ensure footer follows content naturally on Pulse page */
+footer[class*="relative"] {
+  position: relative !important;
+}
+
+/* Toast root styling */
+#toast-root {
+  position: relative;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+/* Hide scrollbars globally while keeping scroll functionality */
+/* Allow scrollbars by default, specific elements can hide them with utilities */
+* {
+  /* Resetting the aggressive hide-all */
+  outline: none !important;
+}
+
+*:focus,
+*:focus-visible {
+  outline: none !important;
+}
+
+/* Hide scrollbars to match Vite reference */
+body::-webkit-scrollbar {
+  display: block;
+}
+
+/* Utility classes for hiding scrollbars while keeping scrollable */
+.scrollbar-hide {
+  -ms-overflow-style: none !important;
+  /* IE and Edge */
+  scrollbar-width: none !important;
+  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none !important;
+  /* WebKit browsers */
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  /* IE and Edge */
+  scrollbar-width: none !important;
+  /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  /* WebKit browsers */
+}
+
+/* Hide scrollbar but keep scrollable - universal class */
+.hide-scrollbar {
+  -ms-overflow-style: none !important;
+  /* IE and Edge */
+  scrollbar-width: none !important;
+  /* Firefox */
+  overflow-y: auto !important;
+  /* Keep scrollable */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  /* WebKit browsers */
+}
+
+/* Selection color to match Vite */
+::selection {
+  background: #00FF85;
+  color: #0D0D0D;
+}
+
+/* Custom animations with GPU acceleration */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes header-slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -50px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes enhanced-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale3d(1.05, 1.05, 1);
+  }
+}
+
+@keyframes gradient-shift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes bottom-bar-slide-in {
+  from {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+/* Animation classes */
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-modal-fade-in {
+  animation: modal-fade-in 0.6s ease-out forwards;
+}
+
+.animate-header-slide-in {
+  animation: header-slide-in 0.8s ease-out forwards;
+}
+
+.animate-enhanced-pulse {
+  animation: enhanced-pulse 2s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  animation: gradient-shift 3s ease infinite;
+  background-size: 200% 200%;
+}
+
+.animate-bottom-bar-slide-in {
+  animation: bottom-bar-slide-in 0.5s ease-out forwards;
+}
+
+/* Mobile padding for BottomBar (from Vite era) */
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: 5rem;
+    /* Adjust based on BottomBarClient height */
+  }
+
+  .bottom-bar {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Custom button styles */
+.btn-neon-green {
+  background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+  color: #000;
+  border: none;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-neon-green:hover {
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Glow effect */
+.shadow-glow {
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Pulse page column scrolling fixes - hide scrollbar but keep scrollable */
+.pulse-column-scroll {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  scroll-behavior: smooth !important;
+  will-change: scroll-position;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  min-height: 0 !important;
+  /* Hide scrollbar but keep scrollable */
+  -ms-overflow-style: none !important;
+  /* IE and Edge */
+  scrollbar-width: none !important;
+  /* Firefox */
+}
+
+/* Hide scrollbar for pulse columns - WebKit browsers */
+.pulse-column-scroll::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Hide scrollbars for all common scrollable elements */
+div,
+main,
+section,
+article,
+aside,
+nav,
+header,
+footer {
+  -ms-overflow-style: none !important;
+  /* IE and Edge */
+  scrollbar-width: none !important;
+  /* Firefox */
+}
+
+div::-webkit-scrollbar,
+main::-webkit-scrollbar,
+section::-webkit-scrollbar,
+article::-webkit-scrollbar,
+aside::-webkit-scrollbar,
+nav::-webkit-scrollbar,
+header::-webkit-scrollbar,
+footer::-webkit-scrollbar {
+  display: none !important;
+  /* WebKit browsers */
+}
+
+/* Fixed column headers - prevent them from scrolling with content */
+.pulse-page .pulse-column-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10 !important;
+  background: #0f0f0f !important;
+  border-bottom: 1px solid rgb(75, 85, 99) !important;
+}
+
+/* Main content area scrollbar styling */
+.absolute::-webkit-scrollbar {
+  width: 6px !important;
+}
+
+.absolute::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+.absolute::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-radius: 3px !important;
+}
+
+.absolute::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Pulse page specific layout fixes - inspired by pump.fun */
+.pulse-page {
+  position: relative !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  min-height: 100vh !important;
+}
+
+.pulse-page .pulse-column-scroll {
+  flex: 1 !important;
+  min-height: 0 !important;
+}
+
+/* Ensure pulse page content area takes remaining space */
+.pulse-page>div:first-child {
+  flex: 1 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Override main layout padding for pulse page */
+.pulse-page main {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Remove any extra spacing that could create gaps */
+.pulse-page {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.pulse-page>div {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Ensure pulse page footer is positioned correctly - pump.fun inspired */
+/* Moved to the main pulse page footer rule above */
+
+/* Fixed page layout on pulse page - pump.fun inspired */
+/* Note: Removed body scroll lock to allow footer accessibility */
+
+/* Allow footer to be visible on pulse page */
+.pulse-page {
+  min-height: calc(100vh - 80px) !important;
+}
+
+/* Font families */
+.font-space-grotesk {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-rethink-sans {
+  font-family: 'Rethink Sans', sans-serif;
+}
+
+.font-jetbrains-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Safe area for mobile */
+.bottom-bar {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Loading spinner with GPU acceleration */
+.loading-spinner {
+  border: 2px solid #333;
+  border-top: 2px solid #22d3ee;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+  /* GPU acceleration */
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Core 60fps GPU-accelerated animation utilities */
+.gpu-accelerated {
+  will-change: transform, opacity;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  -webkit-perspective: 1000px;
+  perspective: 1000px;
+}
+
+/* 60fps smooth animations */
+.smooth-60fps {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform, opacity;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Page transition animations */
+.page-enter {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.page-exit {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.page-exit-active {
+  opacity: 0;
+  transform: translate3d(0, -20px, 0);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.smooth-hover {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, box-shadow;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.smooth-hover:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+/* Micro-interaction utilities */
+.micro-bounce {
+  animation: microBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+@keyframes microBounce {
+
+  0%,
+  20%,
+  53%,
+  80%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  40%,
+  43% {
+    transform: translate3d(0, -4px, 0);
+  }
+
+  70% {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  90% {
+    transform: translate3d(0, -1px, 0);
+  }
+}
+
+/* Staggered animation utility */
+.stagger-children>* {
+  animation: fadeInUp 0.6s ease-out both;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.stagger-children>*:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.stagger-children>*:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.stagger-children>*:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.stagger-children>*:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.stagger-children>*:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.stagger-children>*:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Enhanced Visual Design Styles */
+
+/* Gradient shift animation for text */
+@keyframes gradient-shift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* Enhanced button gradient */
+.btn-gradient {
+  background: linear-gradient(135deg, #8bfff1 0%, #a855f7 50%, #8bfff1 100%);
+  background-size: 200% 200%;
+  transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+  background-position: 100% 100%;
+  box-shadow: 0 0 30px rgba(139, 255, 241, 0.4);
+}
+
+/* Font family utilities */
+.font-heading {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-body {
+  font-family: 'Rethink Sans', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Enhanced backdrop blur utilities */
+.backdrop-blur-sm {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.backdrop-blur-md {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.backdrop-blur-lg {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Glass morphism utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Enhanced glow effects */
+.glow-accent {
+  box-shadow: 0 0 20px rgba(139, 255, 241, 0.3);
+}
+
+.glow-purple {
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+.glow-white {
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Hover glow effects */
+.hover-glow-accent:hover {
+  box-shadow: 0 0 30px rgba(139, 255, 241, 0.4);
+}
+
+.hover-glow-purple:hover {
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+}
+
+/* Enhanced border utilities */
+.border-accent {
+  border-color: rgba(139, 255, 241, 0.3);
+}
+
+.border-purple {
+  border-color: rgba(168, 85, 247, 0.3);
+}
+
+/* Text gradient utilities */
+.text-gradient-accent {
+  background: linear-gradient(135deg, #8bfff1 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #a855f7 0%, #8bfff1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Enhanced shadow utilities */
+.shadow-accent {
+  box-shadow: 0 4px 20px rgba(139, 255, 241, 0.2);
+}
+
+.shadow-purple {
+  box-shadow: 0 4px 20px rgba(168, 85, 247, 0.2);
+}
+
+.shadow-glow {
+  box-shadow: 0 0 40px rgba(139, 255, 241, 0.3);
+}
+
+
+
+/* Animated Gradient for Progress Bar */
+.animated-gradient {
+  background-size: 200% 200%;
+  animation: gradient-animation 3s ease infinite;
+}
+
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Gold Gradient */
+.gradient-gold {
+  background: linear-gradient(-45deg, #f59e0b, #fbbf24, #d97706, #fbbf24);
+}
+
+/* Pump.fun Style Shake & Flash Animation */
+@keyframes shake-transform {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translate3d(-25px, 0, 0);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translate3d(25px, 0, 0);
+  }
+}
+
+@keyframes shake-color {
+
+  0%,
+  10% {
+    background-color: #FFFF00;
+    opacity: 0.5;
+  }
+
+  /* Adjusted opacity for overlay */
+  100% {
+    background-color: transparent;
+    opacity: 0;
+  }
+}
+
+.animate-shake {
+  animation: shake-transform 0.5s ease-in-out;
+  will-change: transform;
+}
+
+.animate-flash {
+  animation: shake-color 0.8s ease-out forwards;
+  will-change: background-color, opacity;
+  mix-blend-mode: hard-light;
+}

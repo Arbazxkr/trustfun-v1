@@ -1,0 +1,161 @@
+name: Test and Security Checks
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # Run security checks weekly
+    - cron: '0 0 * * 0'
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Rust
+      uses: actions-rs/toolchain@v1
+      with:
+        toolchain: stable
+        target: sbf
+        override: true
+        
+    - name: Install Solana
+      run: |
+        sh -c "$(curl -sSfL https://release.solana.com/v1.18.20/install)"
+        echo "$HOME/.local/share/solana/install/active_release/bin" >> $GITHUB_PATH
+        
+    - name: Install Anchor
+      run: |
+                  cargo install --git https://github.com/coral-xyz/anchor anchor-cli --locked --tag v0.27.0
+        
+    - name: Run cargo audit
+      run: |
+        echo "🔍 Running security audit..."
+        cargo audit --version || cargo install cargo-audit
+        cargo audit
+        
+    - name: Run clippy security checks
+      run: |
+        echo "🔍 Running clippy security checks..."
+        cargo clippy --all-targets --all-features -- -D warnings
+        
+    - name: Check for unsafe code
+      run: |
+        echo "🔍 Checking for unsafe code..."
+        if grep -r "unsafe" programs/Trustfun/src/; then
+          echo "⚠️  Found unsafe code blocks. Review required."
+          exit 1
+        else
+          echo "✅ No unsafe code found."
+        fi
+        
+    - name: Verify mint authority revocation
+      run: |
+        echo "🔍 Verifying mint authority revocation..."
+        if grep -r "mint_authority" programs/Trustfun/src/ | grep -v "None"; then
+          echo "⚠️  Found potential mint authority issues. Review required."
+          exit 1
+        else
+          echo "✅ Mint authority properly revoked."
+        fi
+        
+    - name: Check reentrancy protection
+      run: |
+        echo "🔍 Checking reentrancy protection..."
+        if grep -r "reentrancy" programs/Trustfun/src/; then
+          echo "✅ Reentrancy protection found."
+        else
+          echo "⚠️  No reentrancy protection found. Review required."
+          exit 1
+        fi
+
+  integration-tests:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+        
+    - name: Install backend dependencies
+      run: |
+        cd backend
+        npm ci
+        
+    - name: Install frontend dependencies
+      run: |
+        cd frontend
+        npm ci
+        
+    - name: Run backend tests
+      run: |
+        cd backend
+        npm run test:integration:all
+        
+    - name: Run frontend tests
+      run: |
+        cd frontend
+        npm test -- --coverage --watchAll=false
+        
+    - name: Run security tests
+      run: |
+        cd backend
+        npm run test:security
+        
+    - name: Upload test coverage
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./backend/coverage/lcov.info
+        flags: backend
+        name: backend-coverage
+        
+    - name: Upload frontend coverage
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./frontend/coverage/lcov.info
+        flags: frontend
+        name: frontend-coverage
+
+  performance-tests:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        
+    - name: Install dependencies
+      run: |
+        cd backend
+        npm ci
+        
+    - name: Run load tests
+      run: |
+        cd backend
+        npm run test:load
+        
+    - name: Run performance tests
+      run: |
+        cd backend
+        npm run test:performance
+        
+    - name: Upload performance report
+      uses: actions/upload-artifact@v4
+      with:
+        name: performance-report
+        path: backend/test/reports/
+        retention-days: 30 

@@ -1,0 +1,434 @@
+/* Enhanced TradingView Chart Styling - Based on Reference Library */
+
+/* iOS Safari zooming bug fix - from reference */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  .enhanced-trading-view-chart {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+}
+
+/* CSS Custom Properties for Theming - Exact match to reference */
+:root {
+  --tv-color-platform-background: #000000;
+  --tv-color-pane-background: #000000;
+  --tv-color-toolbar-button-background-hover: #2B2B43;
+  --tv-color-toolbar-button-background-expanded: #2B2B43;
+  --tv-color-toolbar-button-background-active: #2962FF;
+  --tv-color-toolbar-button-background-active-hover: #2962FF;
+  --tv-color-toolbar-button-text: #ffffff;
+  --tv-color-toolbar-button-text-hover: #ffffff;
+  --tv-color-toolbar-button-text-active: #ffffff;
+  --tv-color-toolbar-button-text-active-hover: #ffffff;
+  --tv-color-item-active-text: #2962FF;
+  --tv-color-toolbar-toggle-button-background-active: #2962FF;
+  --tv-color-toolbar-toggle-button-background-active-hover: #2962FF;
+  --tv-color-toolbar-divider-background: #2B2B43;
+  --tv-color-toolbar-save-layout-loader: #2962FF;
+
+  --tv-color-popup-background: #1a1a1a;
+  --tv-color-popup-element-text: #ffffff;
+  --tv-color-popup-element-text-hover: #ffffff;
+  --tv-color-popup-element-background-hover: #2B2B43;
+  --tv-color-popup-element-background-active: #2962FF;
+  --tv-color-popup-element-background-active-hover: #2962FF;
+  --tv-color-popup-element-text-active: #ffffff;
+  --tv-color-popup-element-text-active-hover: #ffffff;
+
+  --tv-color-chart-background: #000000;
+  --tv-color-chart-border: #2B2B43;
+  --tv-color-chart-grid: #2B2B43;
+  --tv-color-chart-text: #ffffff;
+  --tv-color-chart-line: #2962FF;
+  --tv-color-chart-candle-up: #00C851;
+  --tv-color-chart-candle-down: #FF4444;
+  --tv-color-chart-volume-up: #00C851;
+  --tv-color-chart-volume-down: #FF4444;
+
+  --tv-color-crosshair: #2962FF;
+  --tv-color-crosshair-background: rgba(41, 98, 255, 0.1);
+  --tv-color-crosshair-text: #ffffff;
+
+  --tv-color-selection-background: rgba(41, 98, 255, 0.2);
+  --tv-color-selection-border: #2962FF;
+
+  --tv-color-time-axis-text: #ffffff;
+  --tv-color-time-axis-background: #000000;
+  --tv-color-price-axis-text: #ffffff;
+  --tv-color-price-axis-background: #000000;
+
+  --tv-color-legend-background: #1a1a1a;
+  --tv-color-legend-text: #ffffff;
+  --tv-color-legend-border: #2B2B43;
+
+  --tv-color-watermark: rgba(41, 98, 255, 0.1);
+  --tv-color-watermark-text: #2962FF;
+
+  --tv-color-loading-background: #000000;
+  --tv-color-loading-text: #ffffff;
+  --tv-color-loading-spinner: #2962FF;
+}
+
+/* Dark Theme Overrides - Updated to match reference */
+.theme-dark:root {
+  --tv-color-platform-background: #000000;
+  --tv-color-pane-background: #000000;
+  --tv-color-toolbar-button-background-hover: #2B2B43;
+  --tv-color-toolbar-button-background-expanded: #2B2B43;
+  --tv-color-toolbar-button-background-active: #2962FF;
+  --tv-color-toolbar-button-background-active-hover: #2962FF;
+  --tv-color-toolbar-button-text: #ffffff;
+  --tv-color-toolbar-button-text-hover: #ffffff;
+  --tv-color-toolbar-button-text-active: #ffffff;
+  --tv-color-toolbar-button-text-active-hover: #ffffff;
+  --tv-color-item-active-text: #2962FF;
+  --tv-color-toolbar-toggle-button-background-active: #2962FF;
+  --tv-color-toolbar-toggle-button-background-active-hover: #2962FF;
+  --tv-color-toolbar-divider-background: #2B2B43;
+  --tv-color-toolbar-save-layout-loader: #2962FF;
+
+  --tv-color-popup-background: #1a1a1a;
+  --tv-color-popup-element-text: #ffffff;
+  --tv-color-popup-element-text-hover: #ffffff;
+  --tv-color-popup-element-background-hover: #2B2B43;
+  --tv-color-popup-element-background-active: #2962FF;
+  --tv-color-popup-element-background-active-hover: #2962FF;
+  --tv-color-popup-element-text-active: #ffffff;
+  --tv-color-popup-element-text-active-hover: #ffffff;
+
+  --tv-color-chart-background: #000000;
+  --tv-color-chart-border: #2B2B43;
+  --tv-color-chart-grid: #2B2B43;
+  --tv-color-chart-text: #ffffff;
+  --tv-color-chart-line: #2962FF;
+  --tv-color-chart-candle-up: #00C851;
+  --tv-color-chart-candle-down: #FF4444;
+  --tv-color-chart-volume-up: #00C851;
+  --tv-color-chart-volume-down: #FF4444;
+
+  --tv-color-crosshair: #2962FF;
+  --tv-color-crosshair-background: rgba(41, 98, 255, 0.1);
+  --tv-color-crosshair-text: #ffffff;
+
+  --tv-color-selection-background: rgba(41, 98, 255, 0.2);
+  --tv-color-selection-border: #2962FF;
+
+  --tv-color-time-axis-text: #ffffff;
+  --tv-color-time-axis-background: #000000;
+  --tv-color-price-axis-text: #ffffff;
+  --tv-color-price-axis-background: #000000;
+
+  --tv-color-legend-background: #1a1a1a;
+  --tv-color-legend-text: #ffffff;
+  --tv-color-legend-border: #2B2B43;
+
+  --tv-color-watermark: rgba(41, 98, 255, 0.1);
+  --tv-color-watermark-text: #2962FF;
+
+  --tv-color-loading-background: #000000;
+  --tv-color-loading-text: #ffffff;
+  --tv-color-loading-spinner: #2962FF;
+}
+
+/* Chart Container Styling - Updated to match reference */
+.enhanced-trading-view-chart {
+  background-color: var(--tv-color-platform-background);
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: none;
+  /* iOS Safari zooming bug fix */
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+/* Enhanced Chart Container - Updated to match reference */
+.enhanced-trading-view-chart-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+/* Header Toolbar Styling - Based on reference */
+.chart-widget .header-toolbar {
+  background-color: var(--tv-color-platform-background);
+  border-bottom: 1px solid var(--tv-color-toolbar-divider-background);
+  height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  color: var(--tv-color-toolbar-button-text);
+}
+
+.chart-widget .header-toolbar .toolbar-item {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.chart-widget .header-toolbar .toolbar-item:hover {
+  background-color: var(--tv-color-toolbar-button-background-hover);
+}
+
+.chart-widget .header-toolbar .toolbar-item.active {
+  background-color: var(--tv-color-toolbar-button-background-active);
+  color: var(--tv-color-toolbar-button-text-active);
+}
+
+.chart-widget .header-toolbar .toolbar-separator {
+  width: 1px;
+  height: 20px;
+  background-color: var(--tv-color-toolbar-divider-background);
+  margin: 0 4px;
+}
+
+/* Time Frame Buttons - Based on reference */
+.chart-widget .time-frames {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.chart-widget .time-frame-button {
+  padding: 4px 8px;
+  background: transparent;
+  border: none;
+  color: var(--tv-color-toolbar-button-text);
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.chart-widget .time-frame-button:hover {
+  background-color: var(--tv-color-toolbar-button-background-hover);
+}
+
+.chart-widget .time-frame-button.active {
+  background-color: var(--tv-color-toolbar-button-background-active);
+  color: var(--tv-color-toolbar-button-text-active);
+}
+
+/* Chart Type Buttons - Based on reference */
+.chart-widget .chart-type-buttons {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.chart-widget .chart-type-button {
+  padding: 4px 8px;
+  background: transparent;
+  border: none;
+  color: var(--tv-color-toolbar-button-text);
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.chart-widget .chart-type-button:hover {
+  background-color: var(--tv-color-toolbar-button-background-hover);
+}
+
+.chart-widget .chart-type-button.active {
+  background-color: var(--tv-color-toolbar-button-background-active);
+  color: var(--tv-color-toolbar-button-text-active);
+}
+
+/* Crosshair Styling - Updated to match reference */
+.chart-widget .crosshair {
+  color: var(--tv-color-crosshair);
+  background-color: var(--tv-color-crosshair-background);
+}
+
+/* Loading Animation - Updated to match reference */
+.enhanced-trading-view-chart-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background-color: var(--tv-color-pane-background);
+  color: var(--tv-color-toolbar-button-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.enhanced-trading-view-chart-loading::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--tv-color-toolbar-divider-background);
+  border-top: 2px solid var(--tv-color-loading-spinner);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-left: 8px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Focus States - Updated to match reference */
+.chart-widget button:focus,
+.chart-widget input:focus {
+  outline: 2px solid var(--tv-color-toolbar-button-background-active);
+  outline-offset: 2px;
+}
+
+.chart-widget input:focus,
+.chart-widget select:focus,
+.chart-widget textarea:focus {
+  border-color: var(--tv-color-toolbar-button-background-active);
+  outline: none;
+}
+
+/* Checkbox and Radio Styling - Updated to match reference */
+.chart-widget input[type="checkbox"],
+.chart-widget input[type="radio"] {
+  accent-color: var(--tv-color-toolbar-button-background-active);
+}
+
+.chart-widget input[type="range"]::-webkit-slider-thumb {
+  background: var(--tv-color-toolbar-button-background-active);
+  border-radius: 50%;
+}
+
+.chart-widget input[type="range"]::-moz-range-thumb {
+  background: var(--tv-color-toolbar-button-background-active);
+  border-radius: 50%;
+  border: none;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  .chart-widget .header-toolbar {
+    height: 32px;
+    padding: 0 4px;
+  }
+  
+  .chart-widget .time-frame-button,
+  .chart-widget .chart-type-button {
+    padding: 2px 6px;
+    font-size: 11px;
+  }
+  
+  .chart-widget .toolbar-separator {
+    margin: 0 2px;
+  }
+}
+
+/* High DPI Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .chart-widget .header-toolbar {
+    border-bottom-width: 0.5px;
+  }
+  
+  .chart-widget .toolbar-separator {
+    width: 0.5px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .chart-widget .header-toolbar {
+    display: none;
+  }
+  
+  .enhanced-trading-view-chart {
+    background: white;
+    color: black;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .chart-widget .toolbar-item,
+  .chart-widget .time-frame-button,
+  .chart-widget .chart-type-button {
+    transition: none;
+  }
+  
+  .enhanced-trading-view-chart-loading::after {
+    animation: none;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .chart-widget .header-toolbar {
+    border-bottom-color: #ffffff;
+  }
+  
+  .chart-widget .toolbar-separator {
+    background-color: #ffffff;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tv-color-platform-background: #000000;
+    --tv-color-pane-background: #000000;
+    --tv-color-toolbar-button-text: #ffffff;
+    --tv-color-chart-text: #ffffff;
+  }
+}
+
+/* Light Mode Support */
+@media (prefers-color-scheme: light) {
+  :root {
+    --tv-color-platform-background: #ffffff;
+    --tv-color-pane-background: #ffffff;
+    --tv-color-toolbar-button-text: #000000;
+    --tv-color-chart-text: #000000;
+  }
+}
+
+/* Chart Loading Overlay Styles */
+.chart-loading-overlay {
+  background: #000000 !important;
+  backdrop-filter: blur(10px);
+}
+
+.Trustfun-logo {
+  transition: all 0.3s ease;
+}
+
+.Trustfun-logo.animate-blink {
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.5));
+  }
+}
+
+.loading-text {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+} 

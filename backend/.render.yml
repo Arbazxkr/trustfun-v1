@@ -1,0 +1,85 @@
+services:
+  # Main API service
+  - type: web
+    name: trustfun-backend
+    env: node
+    plan: starter
+    buildCommand: cd backend && npm install
+    startCommand: node backend/app.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: SOLANA_RPC_URL
+        value: https://mainnet.helius-rpc.com/?api-key=27c7be83-a1d6-4853-aea0-84780643f593
+      - key: MONGODB_URI
+        sync: false
+      - key: REDIS_URL
+        value: redis://default:itN1VUqlS2vVqgKoCuCuy4Jex5H3xVvh@redis-10235.c9.us-east-1-2.ec2.redns.redis-cloud.com:10235
+      - key: SENTRY_DSN
+        sync: false
+      - key: MIXPANEL_TOKEN
+        sync: false
+      - key: IPFS_URL
+        value: https://ipfs.infura.io:5001/api/v0
+      - key: JWT_SECRET
+        sync: false
+      - key: CORS_ORIGIN
+        value: https://trustfun.in
+      - key: PINATA_JWT
+        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySW5mb3JtYXRpb24iOnsiaWQiOiJhYzQ1ZjVmMC1mMzRiLTQwY2ItOWE2Mi01ZWIxOGM1MmQxNzkiLCJlbWFpbCI6InNheXlhZGFyYmF6ekBnbWFpbC5jb20iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwicGluX3BvbGljeSI6eyJyZWdpb25zIjpbeyJkZXNpcmVkUmVwbGljYXRpb25Db3VudCI6MSwiaWQiOiJGUkExIn0seyJkZXNpcmVkUmVwbGljYXRpb25Db3VudCI6MSwiaWQiOiJOWUMxIn1dLCJ2ZXJzaW9uIjoxfSwibWZhX2VuYWJsZWQiOmZhbHNlLCJzdGF0dXMiOiJBQ1RJVkUifSwiYXV0aGVudGljYXRpb25UeXBlIjoic2NvcGVkS2V5Iiwic2NvcGVkS2V5S2V5IjoiOTdkYTkyYTg3OTliYmI2MDY0MzAiLCJzY29wZWRLZXlTZWNyZXQiOiI2MzZjYWY4ODUzY2VmYTgwYTcwZDVmNDRjMDljOGJjOWRiMjM3YTg4YTZlZmVmMGVkMjM3YTJhZmRmMTYwMGNmIiwiZXhwIjoxNzg1MzA4NTI0fQ.nF0E7y3CyarJ1TW65rvU93Aye9R-tRWH9WJe5dTpI8Q
+      - key: PINATA_GATEWAY
+        value: gateway.pinata.cloud
+      - key: PINATA_API_KEY
+        value: 97da92a8799bbb606430
+      - key: PINATA_SECRET_API_KEY
+        value: 636caf8853cefa80a70d5f44c09c8bc9db237a88a6efef0ed237a2afdf1600cf
+    scaling:
+      minInstances: 1
+      maxInstances: 10
+      targetMemoryUtilizationPercent: 70
+      targetCPUUtilizationPercent: 70
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: /api/*
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-XSS-Protection
+        value: 1; mode=block
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+
+  # WebSocket service
+  - type: web
+    name: trustfun-websocket
+    env: node
+    plan: starter
+    buildCommand: cd backend && npm install
+    startCommand: node backend/src/websocket.js
+    healthCheckPath: /ws/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8080
+      - key: SOLANA_RPC_URL
+        value: https://mainnet.helius-rpc.com/?api-key=27c7be83-a1d6-4853-aea0-84780643f593
+      - key: REDIS_URL
+        value: redis://default:itN1VUqlS2vVqgKoCuCuy4Jex5H3xVvh@redis-10235.c9.us-east-1-2.ec2.redns.redis-cloud.com:10235
+    scaling:
+      minInstances: 1
+      maxInstances: 5
+      targetMemoryUtilizationPercent: 80
+      targetCPUUtilizationPercent: 80

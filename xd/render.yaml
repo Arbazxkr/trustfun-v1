@@ -1,0 +1,82 @@
+# Render Configuration for Trustfun
+# Backend service configuration
+
+services:
+  # Backend Service
+  - type: web
+    name: Trustfun-backend
+    env: node
+    plan: standard
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      # Rate limiting and throughput tuning
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "60000" # 1 minute
+      - key: RATE_LIMIT_DEFAULT_MAX
+        value: "10000" # general per-minute cap
+      - key: RATE_LIMIT_TRADING_WINDOW_MS
+        value: "60000"
+      - key: RATE_LIMIT_TRADING_MAX
+        value: "3000" # trading per-minute cap
+      - key: RATE_LIMIT_ELEVATED_API_KEYS
+        value: "" # comma-separated keys for elevated tier
+      - key: RATE_LIMIT_ELEVATED_GENERAL_MAX
+        value: "100000"
+      - key: RATE_LIMIT_ELEVATED_TRADING_MAX
+        value: "20000"
+      - key: RATE_LIMIT_TRUSTED_ORIGINS
+        value: "https://Trustfun.xyz,https://www.Trustfun.xyz"
+      - key: SOLANA_RPC_URL
+        value: https://api.devnet.solana.com
+      - key: MONGO_URI
+        sync: false
+      - key: REDIS_URL
+        value: redis://default:itN1VUqlS2vVqgKoCuCuy4Jex5H3xVvh@redis-10235.c9.us-east-1-2.ec2.redns.redis-cloud.com:10235
+      - key: SENTRY_DSN
+        sync: false
+      - key: MIXPANEL_TOKEN
+        sync: false
+      - key: IPFS_URL
+        value: https://ipfs.infura.io:5001/api/v0
+      - key: JWT_SECRET
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: NATS_URL
+        value: nats://Trustfun-nats-server.fly.dev:4222
+      - key: NATS_WEBSOCKET_URL
+        value: wss://Trustfun-nats-server.fly.dev:443
+      
+      # Platform Authority Configuration
+      - key: PLATFORM_PUBLIC_KEY
+        value: 8iG7Ca7ogX2xU6rCtrrEn77RsDEATK6xm1SZ92cviWQi
+      - key: PLATFORM_TREASURY_PUBLIC_KEY
+        value: CdosFyxXhmYFKuDWMARf7teSXvAUa7PtcEvQCbBw4Gri
+      - key: ALLOWED_PLATFORM_WALLETS
+        value: 8iG7Ca7ogX2xU6rCtrrEn77RsDEATK6xm1SZ92cviWQi
+      - key: ALLOWED_TREASURY_WALLETS
+        value: CdosFyxXhmYFKuDWMARf7teSXvAUa7PtcEvQCbBw4Gri
+      
+      # Smart Contract Program ID
+      - key: Trustfun_PROGRAM_ID
+        value: 2vxgwXFWX623e4TimDmpiNm87BYZs5deQEhRzoZPHVrc
+
+    routes:
+      - type: http
+        source: /
+        destination: /
+    healthCheckPath: /health
+    autoDeploy: true
+    loadBalancer:
+      enabled: true
+      strategy: round_robin
+      sessionAffinity: false 
+    scaling:
+      minInstances: 3
+      maxInstances: 20
+      targetCPUPercent: 65

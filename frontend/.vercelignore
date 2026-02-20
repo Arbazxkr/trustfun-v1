@@ -1,0 +1,29 @@
+# Test files
+**/__tests__/
+**/*.test.js
+**/*.test.jsx
+**/*.spec.js
+**/*.spec.jsx
+setupTests.js
+
+# Problematic files
+src/services/blockchain/base.js
+src/store/__tests__/
+src/utils/__tests__/
+
+# Development files
+.env.local
+.env.development
+.env.test
+
+# Dependencies (handled by Vercel)
+node_modules/
+
+# TradingView library files (client-side only)
+# public/charting_library/  # Commented out - needed for chart functionality
+public/tradingview/
+
+# Parent directory files (blockchain/test files)
+../TrustX/
+../backend/
+../*.*

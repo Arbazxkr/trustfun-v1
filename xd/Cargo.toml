@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = [
+  "programs/Trustfun"
+]
+exclude = [
+  "TrustX"
+]
+
+[profile.release]
+overflow-checks = true

@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What is TrustFun?",
+    "answer": "TrustFun is a decentralized token launch platform built on Solana that uses a bonding curve mechanism for fair token distribution and trading."
+  },
+  {
+    "question": "How does the bonding curve work?",
+    "answer": "The bonding curve automatically adjusts token prices based on supply and demand. As more tokens are bought, the price increases, and as tokens are sold, the price decreases."
+  },
+  {
+    "question": "What are the fees?",
+    "answer": "TrustFun charges a 1% total fee on all transactions, distributed as 0.2% to creators, 0.15% to referrers, and 0.65% to the platform."
+  },
+  {
+    "question": "How do I create a token?",
+    "answer": "To create a token, you need to provide token details, pay the creation fee, and deploy the smart contract. The platform will guide you through the process."
+  },
+  {
+    "question": "What is graduation?",
+    "answer": "Graduation is the process where tokens move from the bonding curve to decentralized exchanges like Raydium for more traditional trading."
+  }
+] 

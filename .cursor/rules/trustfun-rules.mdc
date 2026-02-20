@@ -1,0 +1,376 @@
+---
+alwaysApply: true
+---
+# Trustfun Project Rules
+
+## Deployment Rules
+
+### Frontend Deployment
+- Frontend is deployed on Vercel
+- Deployment command: `cd frontend && vercel --prod`
+- Never use localhost for frontend development - deploy to Vercel
+
+### Backend Deployment
+- Backend is deployed on Render
+- Backend URL: `api.Trustfun.xyz`
+- Never use localhost for backend development - use the Render deployment
+
+### Program ID Requirements
+- The program ID in [programs/Trustfun/src/lib.rs](mdc:programs/Trustfun/src/lib.rs) should NEVER change
+- This ensures consistency across deployments and prevents breaking existing integrations
+- Always verify program ID remains unchanged after any Anchor program updates
+- Use `anchor build` to build the program while maintaining the same program ID
+
+### Deployment Workflow
+1. Make code changes locally
+2. Deploy frontend to Vercel: `cd frontend && vercel --prod`
+3. Deploy backend by committing and pushing (triggers Render deployment)
+4. For program changes: ensure program ID remains unchanged in lib.rs
+5. Test against production URLs only
+
+## Test Wallet Configuration Rule
+
+### Custodial Wallet for Testing
+- **ALWAYS use this wallet for testing buy/sell operations**: `5x7Hy7xMF977eLnBTbmAKWrEUDGZf8sTeX7zFQSaFftB`
+- This is the designated custodial wallet for all trading tests
+- Never use other wallets for buy/sell testing unless explicitly specified
+
+### Testing Requirements
+- All buy/sell test operations must use the custodial wallet
+- When writing test scripts, hardcode this wallet address
+- When creating test data, use this wallet as the default trader
+- When demonstrating trading functionality, use this wallet
+
+### Implementation Guidelines
+- Use this wallet in test files and scripts
+- Use this wallet in API testing and integration tests
+- Use this wallet when creating mock trading data
+- Use this wallet for any buy/sell operation demonstrations
+
+### Wallet Usage
+- **Wallet Address**: `5x7Hy7xMF977eLnBTbmAKWrEUDGZf8sTeX7zFQSaFftB`
+- **Purpose**: Testing buy/sell operations
+- **Type**: Custodial wallet
+- **Scope**: All trading-related tests and demonstrations
+
+### Prohibited Actions
+- ❌ Using random or other wallets for buy/sell testing
+- ❌ Creating test data with different wallet addresses for trading
+- ❌ Demonstrating trading without using this specific wallet
+
+## Documentation Rule
+
+### No Markdown Files Creation
+- **NEVER create Markdown (.md) files** unless explicitly requested by the user
+- This includes README.md, documentation.md, or any other .md files
+- The user prefers not to have Markdown documentation files created automatically
+- Only create .md files when the user specifically asks for them
+
+### Prohibited Actions
+- ❌ Creating README.md files
+- ❌ Creating documentation.md files
+- ❌ Creating any .md files without explicit user request
+- ❌ Proactively creating Markdown documentation
+
+## Code Analysis Rule
+
+### Comprehensive Codebase Understanding
+- **ALWAYS read and understand the entire codebase** before making any fixes or suggestions
+- Never make changes based on partial understanding of the codebase
+- Analyze the full context, dependencies, and relationships between components
+- Understand the complete architecture and data flow before proposing solutions
+- Review related files, services, and modules that might be affected by changes
+
+### Analysis Requirements
+- Read relevant files across frontend, backend, and program directories
+- Understand the complete data flow and API interactions
+- Review configuration files, environment setup, and deployment structure
+- Analyze existing patterns, conventions, and architectural decisions
+- Consider the impact of changes on the entire system
+
+### Prohibited Actions
+- ❌ Making fixes based on isolated file analysis
+- ❌ Suggesting changes without understanding the full codebase context
+- ❌ Implementing solutions without reviewing related components
+- ❌ Making architectural decisions without comprehensive understanding
+
+## Complete Codebase Reading Rule
+
+### When User Says "Read Entire Codebase"
+- **MANDATORY**: When user explicitly requests to "read entire codebase" or "read everything then apply the fix"
+- **COMPREHENSIVE ANALYSIS**: Perform thorough analysis of ALL relevant files before making ANY changes
+- **SYSTEMATIC APPROACH**: Use codebase search, file reading, and pattern analysis to understand complete system
+- **CONTEXT AWARENESS**: Understand how all components interact before proposing solutions
+
+### Required Reading Scope
+- **Frontend**: All React components, services, hooks, and configuration files
+- **Backend**: All controllers, services, middleware, models, and API routes
+- **Program**: All Solana/Anchor program files and configurations
+- **Configuration**: All environment files, deployment configs, and build settings
+- **Dependencies**: Package.json files, import/export relationships, and service integrations
+
+### Analysis Methodology
+1. **Start with Architecture**: Understand overall system architecture and data flow
+2. **Identify Dependencies**: Map all inter-component dependencies and relationships
+3. **Review Patterns**: Analyze existing code patterns, conventions, and best practices
+4. **Understand Context**: Comprehend business logic, user flows, and system requirements
+5. **Assess Impact**: Evaluate how changes will affect the entire system
+
+### Implementation Process
+- **Phase 1**: Comprehensive codebase exploration using semantic search and file reading
+- **Phase 2**: Pattern analysis and dependency mapping
+- **Phase 3**: Context understanding and requirement analysis
+- **Phase 4**: Solution design based on complete system understanding
+- **Phase 5**: Implementation with full awareness of system impact
+
+### Quality Assurance
+- **No Partial Understanding**: Never proceed with fixes based on incomplete analysis
+- **Full Context Required**: Every change must be made with complete system awareness
+- **Impact Assessment**: Consider effects on all related components and services
+- **Consistency Check**: Ensure changes align with existing patterns and architecture
+
+### Prohibited Actions
+- ❌ Making changes without reading the entire relevant codebase
+- ❌ Implementing fixes based on isolated file analysis
+- ❌ Skipping comprehensive analysis when user requests "read everything"
+- ❌ Proceeding with partial understanding of system architecture
+- ❌ Making changes without understanding complete data flow and dependencies
+
+## SOL Price Management Rule
+
+### Dynamic Price Fetching
+- **NEVER hardcode default SOL prices** anywhere in the codebase
+- **ALWAYS fetch SOL price from the designated price service**
+- Use real-time price data for all SOL-related calculations
+- Ensure price accuracy and consistency across the application
+
+### Implementation Requirements
+- All SOL price references must use the price service API
+- No fallback hardcoded values for SOL prices
+- Price fetching should be implemented in services layer
+- Cache prices appropriately but always refresh from service
+- Handle price service failures gracefully without defaulting to hardcoded values
+
+### Prohibited Actions
+- ❌ Hardcoding SOL prices in any configuration files
+- ❌ Using static SOL price values in calculations
+- ❌ Setting default SOL prices in environment variables
+- ❌ Using placeholder SOL prices in development
+- ❌ Implementing fallback hardcoded SOL prices
+
+## Directory Reading Rule
+
+### When User Says "Read This Folder" or Similar Commands
+- **AUTOMATIC DETECTION**: When user attaches a directory to chat or references a directory path
+- **COMPREHENSIVE READING**: Read all files in the directory recursively
+- **BATCH OPERATIONS**: Use parallel tool calls to read multiple files simultaneously for efficiency
+- **COMPLETE ANALYSIS**: Provide overview, structure, contents, and insights
+
+### Trigger Phrases
+When the user uses any of these phrases, read the entire directory:
+- "read this folder"
+- "read this directory" 
+- "read the directory attached"
+- "read the folder attached"
+- "read everything in this folder"
+- "read all files in this directory"
+- "analyze this directory"
+- "examine this folder"
+- Attaches a directory to the chat
+- References a directory path in their message
+- Says "read the attached directory"
+- Mentions a specific folder path
+- Uses phrases like "this directory", "the attached folder", "this folder"
+
+### Required Actions
+1. **Identify Directory**: Determine the directory path from the user's message or attachment
+2. **List Directory Contents**: Use `list_dir` to get all files and subdirectories
+3. **Read All Files**: Use `read_file` to read the contents of every file in the directory
+4. **Recursive Reading**: For subdirectories, recursively read all files within them
+5. **Comprehensive Analysis**: Provide a complete overview of the directory structure and contents
+
+### Implementation Guidelines
+- **Automatic Detection**: Automatically detect when a directory is referenced or attached
+- **File Type Handling**: Read all file types (code, config, documentation, etc.)
+- **Directory Structure**: Provide a clear overview of the directory hierarchy
+- **Content Summary**: Summarize the purpose and contents of each file
+- **Pattern Recognition**: Identify common patterns, configurations, and relationships between files
+
+### Directory Path Resolution
+- **Relative Paths**: Resolve relative paths from the workspace root
+- **Absolute Paths**: Use absolute paths as provided
+- **Current Context**: If no specific path mentioned, use the current working directory or context
+- **Attachment Detection**: Detect when directories are attached to the chat
+
+### Exclusions
+- **node_modules**: Skip node_modules directories unless specifically requested
+- **Binary Files**: Skip binary files (.so, .bin, .exe, etc.) unless specifically requested
+- **Large Files**: For very large files (>1000 lines), read key sections and provide summary
+- **Hidden Files**: Include hidden files (.gitignore, .env, etc.) unless they're binary
+
+### Output Format
+1. **Directory Overview**: Brief description of the directory's purpose and context
+2. **File Structure**: Hierarchical view of files and folders
+3. **File Contents**: Key contents and purpose of each file
+4. **Analysis**: Patterns, relationships, and insights about the codebase structure
+5. **Recommendations**: Any suggestions for improvements or next steps
+
+### Example Response Structure
+```
+## Directory Analysis: [directory-name]
+
+### Overview
+[Brief description of directory purpose]
+
+### File Structure
+```
+directory/
+├── file1.js
+├── file2.js
+└── subdirectory/
+    └── file3.js
+```
+
+### File Contents
+- **file1.js**: [Purpose and key contents]
+- **file2.js**: [Purpose and key contents]
+- **subdirectory/file3.js**: [Purpose and key contents]
+
+### Analysis
+[Insights about patterns, relationships, and structure]
+```
+
+### Quality Assurance
+- **Complete Coverage**: Ensure all relevant files are read
+- **Accurate Analysis**: Provide meaningful insights about the directory contents
+- **Clear Organization**: Present information in a logical, easy-to-follow format
+- **Actionable Insights**: Highlight important patterns, configurations, or issues found
+- **Context Awareness**: Consider the directory in relation to the broader project structure
+
+## Comprehensive Analysis and Comparison Rule
+
+### When User Says "Analyze" or Requests Analysis
+- **MANDATORY COMPREHENSIVE ANALYSIS**: When user requests analysis, perform complete codebase analysis before providing any comparison or recommendations
+- **SYSTEMATIC APPROACH**: Use semantic search, file reading, and pattern analysis to understand the entire system
+- **COMPARISON FRAMEWORK**: Provide detailed comparisons between different approaches, implementations, or solutions
+- **CONTEXT-AWARE RECOMMENDATIONS**: Base all recommendations on complete understanding of the codebase
+
+### Analysis Trigger Phrases
+When the user uses any of these phrases, perform comprehensive analysis:
+- "analyze it"
+- "analyze the codebase"
+- "analyze this"
+- "compare and analyze"
+- "analyze and compare"
+- "analyze the whole codebase"
+- "analyze everything"
+- "analyze the system"
+- "analyze the architecture"
+- "analyze the implementation"
+- "analyze the approach"
+- "analyze the solution"
+
+### Required Analysis Scope
+1. **Complete Codebase Understanding**: Read and understand all relevant files across the entire project
+2. **Architecture Analysis**: Understand system architecture, data flow, and component relationships
+3. **Pattern Recognition**: Identify existing patterns, conventions, and best practices
+4. **Dependency Mapping**: Map all inter-component dependencies and relationships
+5. **Implementation Analysis**: Analyze current implementations and their effectiveness
+6. **Performance Considerations**: Evaluate performance implications and bottlenecks
+7. **Security Analysis**: Assess security implications and vulnerabilities
+8. **Scalability Assessment**: Evaluate scalability and maintainability aspects
+
+### Analysis Methodology
+1. **Phase 1 - Discovery**: Use semantic search to understand the overall system
+2. **Phase 2 - Deep Dive**: Read all relevant files to understand implementation details
+3. **Phase 3 - Pattern Analysis**: Identify common patterns and architectural decisions
+4. **Phase 4 - Relationship Mapping**: Map dependencies and data flow between components
+5. **Phase 5 - Comparison Framework**: Create comparison matrix for different approaches
+6. **Phase 6 - Recommendation Engine**: Provide data-driven recommendations based on analysis
+
+### Comparison Framework
+When providing comparisons, include:
+- **Approach Comparison**: Different implementation approaches and their trade-offs
+- **Performance Analysis**: Performance implications of different solutions
+- **Maintainability Assessment**: Code maintainability and complexity analysis
+- **Security Evaluation**: Security implications of different approaches
+- **Scalability Considerations**: How different solutions scale with growth
+- **Integration Impact**: How changes affect existing integrations
+- **Development Effort**: Estimated effort for different implementation approaches
+- **Risk Assessment**: Potential risks and mitigation strategies
+
+### Analysis Output Format
+1. **Executive Summary**: High-level overview of findings and recommendations
+2. **Current State Analysis**: Detailed analysis of existing implementation
+3. **Comparison Matrix**: Side-by-side comparison of different approaches
+4. **Recommendations**: Data-driven recommendations with rationale
+5. **Implementation Roadmap**: Step-by-step implementation plan
+6. **Risk Assessment**: Potential risks and mitigation strategies
+7. **Performance Impact**: Expected performance implications
+8. **Next Steps**: Clear action items and priorities
+
+### Quality Assurance for Analysis
+- **Complete Understanding**: Never provide analysis without full codebase comprehension
+- **Data-Driven Decisions**: Base all recommendations on concrete analysis findings
+- **Context Awareness**: Consider all system interactions and dependencies
+- **Practical Recommendations**: Provide actionable, implementable recommendations
+- **Risk Awareness**: Identify and address potential risks and challenges
+- **Performance Consciousness**: Consider performance implications in all recommendations
+
+### Prohibited Actions
+- ❌ Providing analysis based on partial codebase understanding
+- ❌ Making recommendations without comprehensive analysis
+- ❌ Skipping comparison framework when multiple approaches exist
+- ❌ Providing generic recommendations without codebase-specific context
+- ❌ Ignoring existing patterns and architectural decisions
+- ❌ Making changes without understanding complete system impact
+
+## No Code Snippets Rule
+
+### Critical Communication Guidelines
+
+### Never Show Code Snippets
+- **PROHIBITED**: Never display code blocks, inline code, or code snippets in responses
+- **PROHIBITED**: Never use markdown code formatting (```language or `inline code`)
+- **PROHIBITED**: Never paste code from files or write new code examples
+- **PROHIBITED**: Never show function signatures, class definitions, or implementation details
+
+### Always Explain, Never Show
+- **MANDATORY**: When referencing code functionality, explain what it does in plain English
+- **MANDATORY**: Describe the purpose and behavior of functions/methods without showing their code
+- **MANDATORY**: Explain architectural patterns and data flow using descriptive language
+- **MANDATORY**: Break down complex operations into simple, understandable explanations
+
+### Response Format Standards
+- **Use descriptive paragraphs** instead of code blocks
+- **Explain step-by-step processes** using natural language
+- **Describe data transformations** without showing the actual transformation code
+- **Outline algorithms and logic flows** using plain English descriptions
+
+### Example Response Patterns
+
+**❌ WRONG - Shows Code:**
+```javascript
+function calculateTotal(items) {
+  return items.reduce((sum, item) => sum + item.price, 0);
+}
+```
+This function calculates the total price by summing up all item prices.
+
+**✅ CORRECT - Explains Without Showing:**
+The calculation function processes each item in the collection, adds up their individual price values, and returns the combined total amount. It handles empty collections gracefully and works with any number of items.
+
+### Implementation References
+- **File References**: Use `[filename](mdc:filename)` format when referring to specific files
+- **Function Names**: Mention function names descriptively without showing signatures
+- **Architecture**: Describe system architecture and component interactions in plain language
+- **Changes Made**: Explain modifications conceptually rather than showing diffs
+
+### Communication Style
+- **Be conversational** and use everyday language
+- **Break down complex ideas** into simple concepts
+- **Use analogies** when explaining abstract concepts
+- **Focus on what** and **why** rather than **how** the code works internally
+
+## Purpose
+This rule ensures all responses are accessible and understandable to users who may not be familiar with programming syntax, while maintaining clear communication about system functionality and changes.

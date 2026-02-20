@@ -1,0 +1,31 @@
+[toolchain]
+package_manager = "yarn"
+anchor_version = "0.29.0"
+solana_version = "2.0.0"
+
+[features]
+resolution = true
+skip-lint = false
+seeds = true
+
+[programs.localnet]
+Trustfun = "2vxgwXFWX623e4TimDmpiNm87BYZs5deQEhRzoZPHVrc"
+
+[programs.devnet]
+Trustfun = "2vxgwXFWX623e4TimDmpiNm87BYZs5deQEhRzoZPHVrc"
+
+[programs.mainnet]
+Trustfun = "2vxgwXFWX623e4TimDmpiNm87BYZs5deQEhRzoZPHVrc"
+
+[registry]
+url = "https://anchor.projectserum.com"
+
+[provider]
+cluster = "devnet"
+wallet = "/Users/sayedarbaz/.config/solana/id.json"
+
+[scripts]
+test = "yarn run mocha -t 1000000 tests/"
+
+[workspace]
+members = ["programs/Trustfun"]

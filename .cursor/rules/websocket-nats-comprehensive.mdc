@@ -1,0 +1,448 @@
+---
+alwaysApply: true
+---
+# Trustfun WebSocket & NATS Comprehensive Rules
+
+## 🏗️ Core Infrastructure
+
+### Backend Infrastructure
+- **NATS Server**: `Trustfun-nats-server.fly.dev:4222` - Always use this URL for NATS connections
+- **Backend API**: `https://api.Trustfun.xyz` - Never use localhost for WebSocket connections
+- **Socket.IO Server**: Running on production backend with CORS configuration
+- **NATS-WebSocket Bridge**: [backend/services/optimized-nats-bridge.js](mdc:backend/services/optimized-nats-bridge.js)
+
+### Frontend WebSocket Components
+- **useWebSocket.js**: Generic WebSocket hook with robust error handling and reconnection logic
+- **useTradeSocket.js**: Trading-specific WebSocket with specialized trading event handling
+- **useLiveTrades.js**: Live trade feed management with WebSocket integration
+- **useNats.js**: NATS WebSocket client hook for direct NATS communication
+- **useMemoryManager.js**: React hook for memory management integration
+- **socketService.js**: Global connection manager using singleton pattern - use this for shared connections
+- **natsClient.js**: NATS WebSocket client for direct NATS communication
+- **memoryManager.js**: Comprehensive memory management utility for WebSocket cleanup
+
+## 📊 Real-Time Data Flow Architecture
+
+```
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│   Live Metrics  │───▶│   NATS Topics    │───▶│  WebSocket      │
+│   Scheduler     │    │                  │    │  Broadcasting   │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+         │                       │                       │
+         ▼                       ▼                       ▼
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│   Analytics     │    │   Optimized      │    │   Frontend      │
+│   Service       │    │   NATS Bridge    │    │   Real-time     │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+```
+
+### Data Flow Components
+1. **Live Metrics Scheduler**: [backend/services/live-metrics-scheduler.js](mdc:backend/services/live-metrics-scheduler.js) - Generates and pushes real-time metrics every 10-30s
+2. **NATS Message Broker**: `Trustfun-nats-server.fly.dev:4222` with all `Trustfun.*` topic patterns
+3. **WebSocket Broadcasting**: [backend/src/websocket.js](mdc:backend/src/websocket.js) with token-specific rooms and memory leak prevention
+4. **WebSocket Events**: [backend/services/websocket-events.js](mdc:backend/services/websocket-events.js) for comprehensive event broadcasting
+5. **WebSocket Manager**: [backend/services/websocket-manager.js](mdc:backend/services/websocket-manager.js) for connection lifecycle management
+6. **Event-Driven Token Manager**: [backend/services/event-driven-token-manager.js](mdc:backend/services/event-driven-token-manager.js) for Solana account-change subscriptions
+7. **Consolidated Analytics**: [backend/services/consolidated-analytics-service.js](mdc:backend/services/consolidated-analytics-service.js) for metrics calculation
+8. **Real-Time Publisher**: [backend/services/real-time-publisher.js](mdc:backend/services/real-time-publisher.js) for NATS message publishing
+9. **Trade Batching Service**: [backend/services/trade-batching-service.js](mdc:backend/services/trade-batching-service.js) for high-frequency trade batching
+10. **Optimized Trading System**: [backend/services/optimized-trading-system.js](mdc:backend/services/optimized-trading-system.js) for unified trading operations
+11. **Memory Manager**: [frontend/src/utils/memoryManager.js](mdc:frontend/src/utils/memoryManager.js) for WebSocket connection cleanup
+12. **Memory Manager Hook**: [frontend/src/hooks/useMemoryManager.js](mdc:frontend/src/hooks/useMemoryManager.js) for React integration
+13. **Frontend Real-Time Updates**: ExplorerApp, PulseApp, TokenCard with useWebSocket, useTradeSocket, useLiveTrades
+
+## 🎯 NATS Topics & Subscriptions
+
+### Standardized NATS Topic Patterns
+```
+Trustfun.token.{tokenAddress}.price      - Price updates
+Trustfun.token.{tokenAddress}.trade      - Trading events
+Trustfun.token.{tokenAddress}.batch      - Batch trading events
+Trustfun.token.{tokenAddress}.bonding-curve - Bonding curve updates
+Trustfun.token.{tokenAddress}.volume     - Volume updates
+Trustfun.token.{tokenAddress}.market-cap - Market cap updates
+Trustfun.token.{tokenAddress}.holders    - Holder count updates
+Trustfun.token.{tokenAddress}.chart      - Chart data updates
+Trustfun.token.{tokenAddress}.launch     - Token launch events
+Trustfun.token.{tokenAddress}.update     - General token updates
+Trustfun.user.{userId}.action            - User action events
+Trustfun.user.{userId}.balance           - User balance updates
+Trustfun.user.{userId}.portfolio         - Portfolio updates
+Trustfun.token.created                   - New token creation
+Trustfun.trending.calculated             - Trending calculations
+Trustfun.pulse.metrics                   - Pulse metrics
+Trustfun.analytics.*                     - Analytics updates
+Trustfun.metrics.trending                - Live trending metrics
+Trustfun.metrics.pulse                   - Live pulse metrics
+Trustfun.metrics.market                  - Live market metrics
+Trustfun.system.*                        - System events
+```
+
+## 🔧 Frontend WebSocket Implementation
+
+### useWebSocket Hook Pattern
+```javascript
+// Always use this pattern for generic WebSocket connections
+const { socket, isConnected, connectionStatus } = useWebSocket();
+```
+
+### useTradeSocket Hook Pattern
+```javascript
+// Use for trading-specific WebSocket connections
+const { 
+  socket, 
+  isConnected, 
+  connectionStatus,
+  joinTokenRoom,
+  leaveTokenRoom 
+} = useTradeSocket(tokenInfo, setTokenInfo, setRecentTrades, setLivePrice);
+```
+
+### useLiveTrades Hook Pattern
+```javascript
+// Use for live trade feed management
+const { 
+  liveTrades, 
+  isLoading, 
+  error, 
+  isConnected,
+  addLiveTrade,
+  fetchRecentTrades 
+} = useLiveTrades(tokenInfo);
+```
+
+### useNats Hook Pattern
+```javascript
+// Use for direct NATS WebSocket communication
+const { 
+  connection, 
+  isConnected, 
+  connectionStatus,
+  subscribe,
+  publish 
+} = useNats(options, eventHandlers);
+```
+
+### useMemoryManager Hook Pattern
+```javascript
+// Use for memory management integration
+const {
+  registerConnection,
+  registerTimer,
+  registerEventListener,
+  registerCache,
+  unregisterConnection,
+  unregisterTimer,
+  cleanup,
+  getStats
+} = useMemoryManager();
+```
+
+### SocketService Usage
+```javascript
+// Always use socketService for global connection management
+import socketService from '../services/socketService';
+
+// Connect to WebSocket
+const socket = socketService.connect();
+
+// Join token rooms
+socketService.emit('joinToken', { tokenAddress });
+
+// Leave token rooms
+socketService.emit('leaveToken', { tokenAddress });
+
+// Listen to events
+socketService.on('trade-event', handleTradeEvent);
+socketService.on('price-update', handlePriceUpdate);
+socketService.on('batch-update', handleBatchUpdate);
+
+// Live metrics rooms
+socketService.joinTrendingRoom();
+socketService.joinPulseRoom();
+socketService.joinMarketRoom();
+```
+
+## 🎯 Token Identification Standards
+
+### Backend (src/websocket.js)
+- **Room Management**: Use `token:${identifier}` format where identifier can be either tokenId or tokenAddress
+- **Event Handlers**: Support both `tokenId` and `tokenAddress` parameters
+- **Memory Leak Prevention**: Comprehensive cleanup with connection tracking and resource management
+- **Address Transition**: Automatic room migration for token address changes (placeholder → real address)
+- **Bonding Curve Rooms**: Separate `bondingCurve:${identifier}` rooms for curve updates
+- **Wallet Rooms**: `wallet:${walletAddress}` rooms for balance updates
+
+### Frontend
+- **useLiveTrades.js**: Updated with address change handling and URL updates
+- **useWebSocket.js**: Standardized `tokenAddress` usage with global instance sharing
+- **useTradeSocket.js**: Trading-specific WebSocket with address change handling
+- **socketService.js**: Global singleton with room management and reconnection logic
+- **Components**: Consistent token identification across all apps
+
+### Address Transition Handling
+- **Room Migration**: Automatic WebSocket room management for address changes
+- **Client Notification**: Notifies clients about address changes via `tokenAddressChanged` event
+- **URL Updates**: Updates browser URL without page reload using `window.history.replaceState`
+- **State Preservation**: Maintains all token state during transition
+- **Memory Cleanup**: Cleans up old room resources after migration
+- **User Feedback**: Shows toast notifications for successful deployments
+
+## 🔌 Connection Management
+
+### Connection Pooling
+- Use global socket instance sharing via socketService singleton pattern
+- Implement `window.io` global instance for cross-component sharing
+- Share WebSocket connections globally across components
+- Prevent multiple simultaneous connection attempts with `isConnecting` flag
+- Automatic cleanup of stale connections and memory leak prevention
+
+### Reconnection Logic
+- Implement exponential backoff with max attempts (default: 5 attempts, 3s interval)
+- Auto-rejoin all rooms after reconnection
+- Restore component state after reconnection
+- Notify user of connection status changes
+
+### Memory Management
+- Always implement proper cleanup and leak prevention
+- Use refs for cleanup functions and avoid stale closures
+- Monitor connection counts and close unused connections
+- Register connections with memory manager
+- Track connection timestamps and perform periodic cleanup
+- Implement comprehensive memory leak tracking with thresholds
+- Clean up wallet balances, token states, and subscription intervals
+
+### Transport Fallback
+- Use WebSocket → Polling fallback for reliability
+- Configure transports: `['websocket', 'polling']`
+- Handle connection timeouts gracefully
+
+## 📡 NATS Integration
+
+### NATS Connection Configuration
+```javascript
+// Always use this configuration
+const natsUrl = process.env.NATS_URL || 'nats://Trustfun-nats-server.fly.dev:4222';
+const connectionOptions = {
+  servers: natsUrl,
+  reconnect: true,
+  maxReconnectAttempts: -1,
+  reconnectTimeWait: 1000,
+  timeout: 10000,
+  family: 4, // Force IPv4
+};
+```
+
+### Message Publishing Standards
+```javascript
+// Always use this pattern for publishing NATS messages
+const publishTokenUpdate = async (tokenAddress, updateType, data) => {
+  const topic = `Trustfun.token.${tokenAddress}.${updateType}`;
+  await natsService.publish(topic, JSON.stringify(data));
+};
+```
+
+### Subscription Management
+```javascript
+// Standard subscription pattern
+const subscribeToTokenUpdates = async (tokenAddress) => {
+  const subscription = natsService.subscribe(`Trustfun.token.${tokenAddress}.*`);
+  
+  for await (const message of subscription) {
+    const data = JSON.parse(message.data);
+    // Process message and broadcast to WebSocket
+    broadcastToWebSocket(tokenAddress, data);
+  }
+};
+```
+
+## 🚀 Enterprise Features
+
+### Live Metrics Push System
+- **Live Metrics Scheduler**: Pushes trending/pulse/market metrics every 10-30s
+- **Adaptive Frequencies**: Adjusts based on trading activity (high: 5-15s, normal: 10-30s, low: 20-60s)
+- **NATS Integration**: Publishes metrics via NATS topics
+- **WebSocket Broadcasting**: Broadcasts to specific rooms
+
+### Performance Optimization
+- **Push-Based**: Eliminate polling, use real-time pushes
+- **Event Batching**: Combine multiple updates into single events via TradeBatchingService
+- **Selective Updates**: Only update components that need data
+- **Connection Pooling**: Share WebSocket connections globally via singleton patterns
+- **Memory Management**: Comprehensive cleanup via MemoryManager utility
+- **Activity-Based Sync**: Adaptive sync intervals based on token activity levels
+- **Trade Batching**: High-frequency trade batching (100ms intervals, max 50 trades/batch)
+
+### Reliability & Monitoring
+- **Comprehensive Monitoring**: Health checks and metrics endpoints
+- **Graceful Degradation**: Provide REST fallback when WebSocket fails
+- **Error Handling**: Comprehensive error recovery with user feedback
+- **Memory Leak Prevention**: Active cleanup mechanisms via MemoryManager
+- **Connection Health**: Automatic stale connection cleanup and monitoring
+- **Resource Tracking**: Track connections, timers, event listeners, and caches
+- **Memory Thresholds**: Automatic cleanup when memory usage exceeds limits
+- **Activity Classification**: HOT/WARM/DORMANT token classification for optimized sync
+
+## 🔒 Security Best Practices
+
+### WebSocket Security
+- **HTTPS Only**: Always use `wss://` for WebSocket connections in production
+- **CORS Configuration**: Properly configure CORS for production domains
+- **Authentication**: Implement wallet-based authentication for WebSocket connections
+- **Rate Limiting**: Implement connection rate limiting to prevent abuse
+
+### NATS Security
+- **TLS Encryption**: Use TLS for NATS connections in production
+- **Authentication**: Use NATS credentials from secure storage
+- **Access Control**: Implement proper topic access controls
+- **Message Validation**: Validate all incoming NATS messages
+
+### Error Handling Security
+- **No Sensitive Data**: Never expose sensitive data in error messages
+- **Generic Errors**: Use generic error messages for security-related failures
+- **Logging**: Log detailed errors server-side, send generic messages to clients
+- **Rate Limiting**: Implement error-based rate limiting
+
+## 🛠️ Troubleshooting Guide
+
+### Common Connection Issues
+**WebSocket Connection Failures**:
+- Verify backend URL: `https://api.Trustfun.xyz` (never use localhost)
+- Check CORS configuration in backend
+- Verify Socket.IO server is running
+- Check network connectivity and firewall settings
+
+**NATS Connection Issues**:
+- Verify NATS server: `Trustfun-nats-server.fly.dev:4222`
+- Check NATS credentials in `nats-creds.txt`
+- Verify NATS bridge service is running
+- Check NATS server health and availability
+
+### Token Identification Problems
+**Inconsistent Token IDs/Addresses**:
+- Standardize on `tokenAddress` for all WebSocket operations
+- Use `token:${tokenAddress}` format for room names
+- Handle both `tokenId` and `tokenAddress` in event handlers
+- Implement address transition handling
+
+### Performance Issues
+**High Memory Usage**:
+- Implement proper event listener cleanup
+- Use refs for cleanup functions
+- Avoid stale closures in event handlers
+- Monitor connection counts and close unused connections
+
+**Slow Real-Time Updates**:
+- Optimize event batching
+- Implement selective updates
+- Use debouncing for rapid updates
+- Check NATS message throughput
+
+## 📊 Health Check Endpoints
+- **Backend Health**: `GET /api/health`
+- **WebSocket Status**: `GET /api/monitoring/websocket-status`
+- **NATS Status**: `GET /api/monitoring/nats-status`
+- **System Metrics**: `GET /api/monitoring/metrics`
+
+## 🎯 Event Handling Standards
+
+### WebSocket Events
+- **Room Joining**: Always use `joinToken` event with `{ tokenAddress }` data
+- **Room Leaving**: Always use `leaveToken` event for cleanup
+- **Wallet Identification**: Use `identify` event with `{ wallet }` data
+- **Bonding Curve**: Use `subscribeBondingCurve` and `unsubscribeBondingCurve` events
+- **Token Updates**: Listen for `tokenState`, `priceUpdate`, `tradeEvent`, `batch-update` events
+- **Address Changes**: Listen for `tokenAddressChanged` event for deployment transitions
+- **Balance Updates**: Listen for `solBalanceUpdate` and `tokenBalanceUpdate` events
+- **Error Handling**: Implement comprehensive error handling with user feedback
+
+### NATS Events
+- **Trade Events**: `Trustfun.token.{address}.trade`
+- **Price Updates**: `Trustfun.token.{address}.price`
+- **Batch Updates**: `Trustfun.token.{address}.batch`
+- **Holder Updates**: `Trustfun.token.{address}.holders`
+- **Chart Updates**: `Trustfun.token.{address}.chart`
+- **Analytics**: `Trustfun.analytics.*`
+- **Live Metrics**: `Trustfun.metrics.trending`, `Trustfun.metrics.pulse`, `Trustfun.metrics.market`
+- **System Events**: `Trustfun.system.*`
+
+## 🔄 Data Update Patterns
+
+### Price Updates
+1. **Source**: Trading events, market data
+2. **NATS**: `Trustfun.token.{address}.price`
+3. **WebSocket**: `price-update` event
+4. **Frontend**: Real-time price display updates
+
+### Trading Events
+1. **Source**: Buy/sell transactions
+2. **NATS**: `Trustfun.token.{address}.trade`
+3. **WebSocket**: `tradeEvent` and `batch-update` events
+4. **Frontend**: Live trade feed updates via useLiveTrades hook
+5. **Cache Invalidation**: Automatic price and analytics cache invalidation
+
+### Analytics Updates
+1. **Source**: Calculated metrics via ConsolidatedAnalyticsService
+2. **NATS**: `Trustfun.analytics.{type}` and live metrics topics
+3. **WebSocket**: `analytics-update`, `trending-metrics-updated`, `pulse-metrics-updated` events
+4. **Frontend**: Dashboard metric updates via live metrics scheduler
+5. **Adaptive Frequencies**: Adjusts update frequency based on trading activity
+
+## 🚨 Critical Implementation Rules
+
+### Never Use Localhost
+- **Backend API**: Always use `https://api.Trustfun.xyz`
+- **NATS Server**: Always use `Trustfun-nats-server.fly.dev:4222`
+- **WebSocket URLs**: Never use localhost in production
+
+### Always Use Production URLs
+- All API endpoints should point to `https://api.Trustfun.xyz`
+- Environment variables should use production URLs
+- Configuration files should reference the production backend
+- Test API calls against the live production environment
+
+### Token Address Standardization
+- Always use `tokenAddress` for WebSocket room management
+- Handle token address transitions with room migration
+- Support both `tokenId` and `tokenAddress` in event handlers
+- Implement seamless address changes without page reload
+
+### Connection Management
+- Use singleton socketService for global connection management
+- Implement proper cleanup and leak prevention
+- Use exponential backoff for reconnection
+- Monitor connection health and performance
+
+## ✅ Production Readiness Checklist
+
+### WebSocket Security
+- [ ] HTTPS/WSS connections only
+- [ ] Proper CORS configuration
+- [ ] Wallet-based authentication
+- [ ] Rate limiting implemented
+- [ ] Input validation on all messages
+- [ ] Secure error handling
+- [ ] Connection monitoring
+
+### NATS Security
+- [ ] TLS encryption enabled
+- [ ] Authentication credentials secured
+- [ ] Topic access controls
+- [ ] Message validation
+- [ ] Connection monitoring
+- [ ] Error logging without sensitive data
+
+### General Security
+- [ ] No sensitive data in client-side code
+- [ ] Secure environment variable handling
+- [ ] Regular security audits
+- [ ] Incident response procedures
+- [ ] Security monitoring and alerting
+
+### Performance
+- [ ] Connection pooling implemented
+- [ ] Event batching optimized
+- [ ] Memory leak prevention
+- [ ] Adaptive frequency management
+- [ ] Real-time push system operational
+- [ ] Fallback strategies in place

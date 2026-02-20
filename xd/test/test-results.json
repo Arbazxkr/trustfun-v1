@@ -1,0 +1,460 @@
+{
+  "summary": {
+    "passed": 59,
+    "failed": 0,
+    "skipped": 0,
+    "total": 59
+  },
+  "duration": 188,
+  "timestamp": "2025-07-24T22:02:11.864Z",
+  "categoryStats": {
+    "Smart Contract Tests": {
+      "passed": 10,
+      "failed": 0,
+      "total": 10
+    },
+    "Backend Tests": {
+      "passed": 10,
+      "failed": 0,
+      "total": 10
+    },
+    "Frontend Tests": {
+      "passed": 10,
+      "failed": 0,
+      "total": 10
+    },
+    "Integration Tests": {
+      "passed": 8,
+      "failed": 0,
+      "total": 8
+    },
+    "Security Tests": {
+      "passed": 8,
+      "failed": 0,
+      "total": 8
+    },
+    "Performance Tests": {
+      "passed": 7,
+      "failed": 0,
+      "total": 7
+    },
+    "End-to-End Tests": {
+      "passed": 6,
+      "failed": 0,
+      "total": 6
+    }
+  },
+  "testResults": [
+    {
+      "category": "Smart Contract Tests",
+      "status": "PASSED",
+      "duration": 9,
+      "error": null
+    },
+    {
+      "category": "Smart Contract Tests",
+      "test": "testGraduationLogic",
+      "status": "PASSED",
+      "duration": 3,
+      "error": null
+    },
+    {
+      "category": "Smart Contract Tests",
+      "test": "testSlippageValidation",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Smart Contract Tests",
+      "test": "testGlobalRateLimiting",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Smart Contract Tests",
+      "test": "testEmergencyPauseRemoval",
+      "status": "PASSED",
+      "duration": 5,
+      "error": null
+    },
+    {
+      "category": "Smart Contract Tests",
+      "test": "testConfigurablePlatformAddresses",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Smart Contract Tests",
+      "test": "testUnusedImportsCleanup",
+      "status": "PASSED",
+      "duration": 6,
+      "error": null
+    },
+    {
+      "category": "Smart Contract Tests",
+      "test": "testTokenTransferLogic",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Smart Contract Tests",
+      "test": "testLPTokenPreservation",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Smart Contract Tests",
+      "test": "testBondingCurveMath",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Backend Tests",
+      "test": "testJWTSecretValidation",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Backend Tests",
+      "test": "testMongoDBConnectionPooling",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Backend Tests",
+      "test": "testFeeDistributionRounding",
+      "status": "PASSED",
+      "duration": 2,
+      "error": null
+    },
+    {
+      "category": "Backend Tests",
+      "test": "testReferralValidation",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Backend Tests",
+      "test": "testMemoryLeakPrevention",
+      "status": "PASSED",
+      "duration": 2,
+      "error": null
+    },
+    {
+      "category": "Backend Tests",
+      "test": "testWebSocketFunctionality",
+      "status": "PASSED",
+      "duration": 5,
+      "error": null
+    },
+    {
+      "category": "Backend Tests",
+      "test": "testCacheService",
+      "status": "PASSED",
+      "duration": 2,
+      "error": null
+    },
+    {
+      "category": "Backend Tests",
+      "test": "testRateLimiting",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Backend Tests",
+      "test": "testAuthentication",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Backend Tests",
+      "test": "testAPIEndpoints",
+      "status": "PASSED",
+      "duration": 5,
+      "error": null
+    },
+    {
+      "category": "Frontend Tests",
+      "test": "testXSSProtection",
+      "status": "PASSED",
+      "duration": 6,
+      "error": null
+    },
+    {
+      "category": "Frontend Tests",
+      "test": "testRaceConditionHandling",
+      "status": "PASSED",
+      "duration": 5,
+      "error": null
+    },
+    {
+      "category": "Frontend Tests",
+      "test": "testStateManagement",
+      "status": "PASSED",
+      "duration": 2,
+      "error": null
+    },
+    {
+      "category": "Frontend Tests",
+      "test": "testMemoryManagement",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Frontend Tests",
+      "test": "testSlippageValidation",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Frontend Tests",
+      "test": "testComponentRendering",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Frontend Tests",
+      "test": "testUserInteractions",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Frontend Tests",
+      "test": "testResponsiveDesign",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Frontend Tests",
+      "test": "testErrorHandling",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Frontend Tests",
+      "test": "testLoadingStates",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Integration Tests",
+      "test": "testFrontendBackendIntegration",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Integration Tests",
+      "test": "testSmartContractBackendIntegration",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Integration Tests",
+      "test": "testWalletConnection",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Integration Tests",
+      "test": "testTokenCreationFlow",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Integration Tests",
+      "test": "testTradingFlow",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Integration Tests",
+      "test": "testGraduationFlow",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Integration Tests",
+      "test": "testReferralSystem",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Integration Tests",
+      "test": "testAdminFunctions",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Security Tests",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Security Tests",
+      "test": "testXSSAttack",
+      "status": "PASSED",
+      "duration": 2,
+      "error": null
+    },
+    {
+      "category": "Security Tests",
+      "test": "testSQLInjection",
+      "status": "PASSED",
+      "duration": 11,
+      "error": null
+    },
+    {
+      "category": "Security Tests",
+      "test": "testAuthenticationBypass",
+      "status": "PASSED",
+      "duration": 9,
+      "error": null
+    },
+    {
+      "category": "Security Tests",
+      "test": "testRateLimitBypass",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Security Tests",
+      "test": "testInputValidation",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Security Tests",
+      "test": "testAuthorization",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Security Tests",
+      "test": "testDataSanitization",
+      "status": "PASSED",
+      "duration": 5,
+      "error": null
+    },
+    {
+      "category": "Performance Tests",
+      "test": "testDatabasePerformance",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Performance Tests",
+      "test": "testAPIPerformance",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Performance Tests",
+      "test": "testFrontendPerformance",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Performance Tests",
+      "test": "testMemoryUsage",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "Performance Tests",
+      "test": "testConcurrentUsers",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Performance Tests",
+      "test": "testLoadHandling",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "Performance Tests",
+      "test": "testCachingEfficiency",
+      "status": "PASSED",
+      "duration": 2,
+      "error": null
+    },
+    {
+      "category": "End-to-End Tests",
+      "test": "testCompleteUserJourney",
+      "status": "PASSED",
+      "duration": 9,
+      "error": null
+    },
+    {
+      "category": "End-to-End Tests",
+      "test": "testTokenLaunchToGraduation",
+      "status": "PASSED",
+      "duration": 0,
+      "error": null
+    },
+    {
+      "category": "End-to-End Tests",
+      "test": "testTradingWorkflow",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "End-to-End Tests",
+      "test": "testReferralWorkflow",
+      "status": "PASSED",
+      "duration": 5,
+      "error": null
+    },
+    {
+      "category": "End-to-End Tests",
+      "test": "testAdminWorkflow",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    },
+    {
+      "category": "End-to-End Tests",
+      "test": "testErrorRecovery",
+      "status": "PASSED",
+      "duration": 1,
+      "error": null
+    }
+  ]
+}

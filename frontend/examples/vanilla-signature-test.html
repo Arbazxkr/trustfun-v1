@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet Signature Verification Test</title>
+    <script src="https://unpkg.com/bs58@5.0.0/dist/bs58.bundle.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .status.connected {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .status.disconnected {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        .button:hover {
+            background-color: #0056b3;
+        }
+        .button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+        .result {
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid;
+        }
+        .result.success {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        .result.error {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        .input-group {
+            margin: 15px 0;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .wallet-address {
+            font-family: monospace;
+            font-size: 12px;
+            word-break: break-all;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Wallet Signature Verification Test</h1>
+        
+        <!-- Wallet Status -->
+        <div id="walletStatus" class="status disconnected">
+            <strong>Wallet Status:</strong> Not Connected
+        </div>
+        
+        <div id="walletAddress" class="wallet-address" style="display: none;">
+            <strong>Wallet Address:</strong> <span id="addressText"></span>
+        </div>
+
+        <!-- JWT Token Input -->
+        <div class="input-group">
+            <label for="jwtToken">JWT Token (for authenticated operations):</label>
+            <input type="text" id="jwtToken" placeholder="Enter your JWT token here...">
+        </div>
+
+        <!-- Test Buttons -->
+        <div>
+            <button class="button" onclick="testBasicSignature()" id="basicBtn">Test Basic Signature</button>
+            <button class="button" onclick="testTradingSignature()" id="tradingBtn">Test Trading Signature</button>
+            <button class="button" onclick="testTokenCreation()" id="tokenBtn">Test Token Creation</button>
+            <button class="button" onclick="testManualSignature()" id="manualBtn">Test Manual Signature</button>
+            <button class="button" onclick="clearResults()" style="background-color: #6c757d;">Clear Results</button>
+        </div>
+
+        <!-- Results -->
+        <div id="results">
+            <h3>Test Results</h3>
+            <p id="noResults">No test results yet. Run a test to see results here.</p>
+        </div>
+
+        <!-- Instructions -->
+        <div style="background-color: #e7f3ff; padding: 20px; border-radius: 5px; margin-top: 30px;">
+            <h3>How to Test:</h3>
+            <ol>
+                <li>Install a Solana wallet (Phantom, Solflare, etc.)</li>
+                <li>Connect your wallet to this page</li>
+                <li>Enter your JWT token (optional for basic signature test)</li>
+                <li>Click any test button to verify signature functionality</li>
+                <li>Your wallet will prompt you to sign messages</li>
+                <li>Check the results below for success/failure status</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        let connectedWallet = null;
+        let isConnected = false;
+
+        // Check if Phantom wallet is available
+        function checkPhantomWallet() {
+            if (window.solana && window.solana.isPhantom) {
+                return true;
+            }
+            return false;
+        }
+
+        // Connect to wallet
+        async function connectWallet() {
+            try {
+                if (!checkPhantomWallet()) {
+                    alert('Please install Phantom wallet first!');
+                    return;
+                }
+
+                const response = await window.solana.connect();
+                connectedWallet = window.solana;
+                isConnected = true;
+                
+                updateWalletStatus();
+                addResult('Wallet Connection', true, 'Successfully connected to Phantom wallet', {
+                    address: response.publicKey.toString()
+                });
+            } catch (error) {
+                addResult('Wallet Connection', false, 'Failed to connect wallet: ' + error.message);
+            }
+        }
+
+        // Update wallet status display
+        function updateWalletStatus() {
+            const statusDiv = document.getElementById('walletStatus');
+            const addressDiv = document.getElementById('walletAddress');
+            const addressText = document.getElementById('addressText');
+
+            if (isConnected && connectedWallet) {
+                statusDiv.className = 'status connected';
+                statusDiv.innerHTML = '<strong>Wallet Status:</strong> Connected to Phantom';
+                
+                addressDiv.style.display = 'block';
+                addressText.textContent = connectedWallet.publicKey.toString();
+                
+                // Enable buttons
+                document.getElementById('basicBtn').disabled = false;
+                document.getElementById('manualBtn').disabled = false;
+            } else {
+                statusDiv.className = 'status disconnected';
+                statusDiv.innerHTML = '<strong>Wallet Status:</strong> Not Connected';
+                
+                addressDiv.style.display = 'none';
+                
+                // Disable buttons
+                document.getElementById('basicBtn').disabled = true;
+                document.getElementById('tradingBtn').disabled = true;
+                document.getElementById('tokenBtn').disabled = true;
+                document.getElementById('manualBtn').disabled = true;
+            }
+        }
+
+        // Sign a message
+        async function signMessage(message) {
+            if (!connectedWallet || !isConnected) {
+                throw new Error('Wallet not connected');
+            }
+
+            const encodedMessage = new TextEncoder().encode(message);
+            const signature = await connectedWallet.signMessage(encodedMessage, 'utf8');
+            return bs58.encode(signature.signature);
+        }
+
+        // Add result to display
+        function addResult(title, success, message, data = null) {
+            const resultsDiv = document.getElementById('results');
+            const noResults = document.getElementById('noResults');
+            
+            if (noResults) {
+                noResults.style.display = 'none';
+            }
+
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `result ${success ? 'success' : 'error'}`;
+            
+            const timestamp = new Date().toLocaleTimeString();
+            
+            resultDiv.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <strong>${title}</strong>
+                    <span style="font-size: 12px; color: #666;">${timestamp}</span>
+                </div>
+                <div>${message}</div>
+                ${data ? `<pre style="background: #f8f9fa; padding: 10px; border-radius: 4px; margin-top: 10px; font-size: 12px; overflow-x: auto;">${JSON.stringify(data, null, 2)}</pre>` : ''}
+            `;
+            
+            resultsDiv.appendChild(resultDiv);
+        }
+
+        // Clear all results
+        function clearResults() {
+            const resultsDiv = document.getElementById('results');
+            const noResults = document.getElementById('noResults');
+            
+            // Remove all result divs except the first two (h3 and noResults)
+            const resultDivs = resultsDiv.querySelectorAll('.result');
+            resultDivs.forEach(div => div.remove());
+            
+            if (noResults) {
+                noResults.style.display = 'block';
+            }
+        }
+
+        // Test 1: Basic signature verification
+        async function testBasicSignature() {
+            try {
+                if (!isConnected) {
+                    addResult('Basic Signature Test', false, 'Please connect your wallet first');
+                    return;
+                }
+
+                const message = 'Sign this message to verify wallet ownership for Trustfun';
+                const signature = await signMessage(message);
+
+                // Test with backend - disabled since endpoint doesn't exist
+                // const response = await fetch('/api/auth/verify-signature', {
+                //     method: 'POST',
+                //     headers: {
+                //         'Content-Type': 'application/json',
+                //     },
+                //     body: JSON.stringify({
+                //         wallet: connectedWallet.publicKey.toString(),
+                //         signature: signature,
+                //         message: message
+                //     })
+                // });
+
+                // const result = await response.json();
+
+                // if (result.success) {
+                //     addResult('Basic Signature Test', true, 'Signature verification successful!', {
+                //         wallet: connectedWallet.publicKey.toString(),
+                //         isAdmin: result.isAdmin
+                //     });
+                // } else {
+                //     addResult('Basic Signature Test', false, result.error || 'Verification failed');
+                // }
+
+                // Instead, show that signature was created successfully (local verification only)
+                addResult('Basic Signature Test', true, 'Signature created successfully (backend verification disabled)', {
+                    wallet: connectedWallet.publicKey.toString(),
+                    message: message.substring(0, 50) + '...'
+                });
+
+            } catch (error) {
+                addResult('Basic Signature Test', false, error.message);
+            }
+        }
+
+        // Test 2: Trading operation with signature
+        async function testTradingSignature() {
+            try {
+                if (!isConnected) {
+                    addResult('Trading Signature Test', false, 'Please connect your wallet first');
+                    return;
+                }
+
+                const jwtToken = document.getElementById('jwtToken').value;
+                if (!jwtToken) {
+                    addResult('Trading Signature Test', false, 'Please enter JWT token first');
+                    return;
+                }
+
+                const tokenId = '507f1f77bcf86cd799439011'; // Mock token ID
+                const amount = 0.1;
+                const message = `Sign this message to buy ${amount} SOL worth of tokens (Token ID: ${tokenId}) for Trustfun`;
+                
+                const signature = await signMessage(message);
+
+                const response = await fetch(`/api/tokens/${tokenId}/buy`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${jwtToken}`
+                    },
+                    body: JSON.stringify({
+                        buyerWallet: connectedWallet.publicKey.toString(),
+                        amount: amount,
+                        message: message,
+                        signature: signature
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    addResult('Trading Signature Test', true, 'Trading operation successful!', {
+                        operation: 'buy',
+                        amount: amount,
+                        tokenId: tokenId
+                    });
+                } else {
+                    addResult('Trading Signature Test', false, result.error || 'Trading failed');
+                }
+
+            } catch (error) {
+                addResult('Trading Signature Test', false, error.message);
+            }
+        }
+
+        // Test 3: Token creation with signature
+        async function testTokenCreation() {
+            try {
+                if (!isConnected) {
+                    addResult('Token Creation Test', false, 'Please connect your wallet first');
+                    return;
+                }
+
+                const jwtToken = document.getElementById('jwtToken').value;
+                if (!jwtToken) {
+                    addResult('Token Creation Test', false, 'Please enter JWT token first');
+                    return;
+                }
+
+                const tokenName = 'Test Token';
+                const tokenSymbol = 'TEST';
+                const message = `Sign this message to create token "${tokenName}" (${tokenSymbol}) on Trustfun`;
+                
+                const signature = await signMessage(message);
+
+                const response = await fetch('/api/tokens/create', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${jwtToken}`
+                    },
+                    body: JSON.stringify({
+                        name: tokenName,
+                        symbol: tokenSymbol,
+                        description: 'A test token created with signature verification',
+                        totalSupply: 1000000,
+                        initialPrice: 0.001,
+                        creatorWallet: connectedWallet.publicKey.toString(),
+                        message: message,
+                        signature: signature
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    addResult('Token Creation Test', true, 'Token creation successful!', {
+                        tokenName: tokenName,
+                        tokenSymbol: tokenSymbol
+                    });
+                } else {
+                    addResult('Token Creation Test', false, result.error || 'Token creation failed');
+                }
+
+            } catch (error) {
+                addResult('Token Creation Test', false, error.message);
+            }
+        }
+
+        // Test 4: Manual signature test
+        async function testManualSignature() {
+            try {
+                if (!isConnected) {
+                    addResult('Manual Signature Test', false, 'Please connect your wallet first');
+                    return;
+                }
+
+                const customMessage = 'Custom message for manual signature test';
+                const signature = await signMessage(customMessage);
+
+                // const response = await fetch('/api/auth/verify-signature', {
+                //     method: 'POST',
+                //     headers: {
+                //         'Content-Type': 'application/json',
+                //     },
+                //     body: JSON.stringify({
+                //         wallet: connectedWallet.publicKey.toString(),
+                //         signature: signature,
+                //         message: customMessage
+                //     })
+                // });
+
+                // const result = await response.json();
+
+                // if (result.success) {
+                //     addResult('Manual Signature Test', true, 'Manual signature verification successful!', {
+                //         message: customMessage,
+                //         wallet: connectedWallet.publicKey.toString()
+                //     });
+                // } else {
+                //     addResult('Manual Signature Test', false, result.error || 'Manual verification failed');
+                // }
+
+                // Instead, show that custom signature was created successfully
+                addResult('Manual Signature Test', true, 'Custom signature created successfully (backend verification disabled)', {
+                    message: customMessage.substring(0, 50) + '...',
+                    wallet: connectedWallet.publicKey.toString()
+                });
+
+            } catch (error) {
+                addResult('Manual Signature Test', false, error.message);
+            }
+        }
+
+        // Auto-connect if Phantom is available
+        window.addEventListener('load', async () => {
+            if (checkPhantomWallet()) {
+                // Check if already connected
+                if (window.solana.isConnected) {
+                    connectedWallet = window.solana;
+                    isConnected = true;
+                    updateWalletStatus();
+                } else {
+                    // Add connect button
+                    const connectBtn = document.createElement('button');
+                    connectBtn.className = 'button';
+                    connectBtn.textContent = 'Connect Phantom Wallet';
+                    connectBtn.onclick = connectWallet;
+                    connectBtn.style.marginBottom = '20px';
+                    
+                    const container = document.querySelector('.container');
+                    container.insertBefore(connectBtn, container.firstChild);
+                }
+            } else {
+                addResult('Wallet Detection', false, 'Phantom wallet not detected. Please install Phantom wallet extension.');
+            }
+            
+            updateWalletStatus();
+        });
+
+        // Listen for wallet connection changes
+        if (window.solana) {
+            window.solana.on('connect', () => {
+                connectedWallet = window.solana;
+                isConnected = true;
+                updateWalletStatus();
+                addResult('Wallet Connection', true, 'Wallet connected automatically');
+            });
+
+            window.solana.on('disconnect', () => {
+                connectedWallet = null;
+                isConnected = false;
+                updateWalletStatus();
+                addResult('Wallet Connection', false, 'Wallet disconnected');
+            });
+        }
+    </script>
+</body>
+</html> 

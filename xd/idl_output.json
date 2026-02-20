@@ -1,0 +1,1069 @@
+{
+  "version": "0.1.0",
+  "name": "Trustfun",
+  "instructions": [
+    {
+      "name": "initializeGlobalState",
+      "accounts": [
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "platformTreasury",
+          "type": "publicKey"
+        },
+        {
+          "name": "platformWallet",
+          "type": "publicKey"
+        }
+      ]
+    },
+    {
+      "name": "createToken",
+      "accounts": [
+        {
+          "name": "mint",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "bondingCurve",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "associatedBondingCurve",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMetadataProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "metadata",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "symbol",
+          "type": "string"
+        },
+        {
+          "name": "uri",
+          "type": "string"
+        },
+        {
+          "name": "tokenCreator",
+          "type": "publicKey"
+        }
+      ]
+    },
+    {
+      "name": "buyTokens",
+      "accounts": [
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "feeRecipient",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "mint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "bondingCurve",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "associatedBondingCurve",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "associatedUser",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "creator",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "platformTreasury",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "raydiumPoolWsolAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "raydiumPoolTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "raydiumLpTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "raydiumLpTokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "minTokensOut",
+          "type": "u64"
+        },
+        {
+          "name": "maxSolCost",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "sellTokens",
+      "accounts": [
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "feeRecipient",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "mint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "bondingCurve",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "associatedBondingCurve",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "associatedUser",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "creator",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "platformTreasury",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "raydiumPoolWsolAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "raydiumPoolTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "raydiumLpTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "raydiumLpTokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "minSolReceived",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "settleGraduation",
+      "accounts": [
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "bondingCurve",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "mint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "associatedBondingCurve",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "platformWallet",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "platformTreasury",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "platformTokenCustody",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "updateGlobalAuthority",
+      "accounts": [
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "newAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "newAuthority",
+          "type": "publicKey"
+        }
+      ]
+    },
+    {
+      "name": "setParams",
+      "accounts": [
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "creatorFeeBps",
+          "type": "u64"
+        },
+        {
+          "name": "platformFeeBps",
+          "type": "u64"
+        },
+        {
+          "name": "raydiumSolAmount",
+          "type": "u64"
+        },
+        {
+          "name": "raydiumTokenAmount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "updateAddresses",
+      "accounts": [
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "newFeeRecipient",
+          "type": "publicKey"
+        },
+        {
+          "name": "newPlatformTreasury",
+          "type": "publicKey"
+        },
+        {
+          "name": "newPlatformWallet",
+          "type": "publicKey"
+        }
+      ]
+    },
+    {
+      "name": "finalizeAuthorities",
+      "accounts": [
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "extendAccount",
+      "accounts": [
+        {
+          "name": "account",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Global",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "initialized",
+            "type": "bool"
+          },
+          {
+            "name": "authority",
+            "type": "publicKey"
+          },
+          {
+            "name": "feeRecipient",
+            "type": "publicKey"
+          },
+          {
+            "name": "initialVirtualTokenReserves",
+            "type": "u64"
+          },
+          {
+            "name": "initialVirtualSolReserves",
+            "type": "u64"
+          },
+          {
+            "name": "initialRealTokenReserves",
+            "type": "u64"
+          },
+          {
+            "name": "tokenTotalSupply",
+            "type": "u64"
+          },
+          {
+            "name": "creatorFeeBps",
+            "type": "u64"
+          },
+          {
+            "name": "platformFeeBps",
+            "type": "u64"
+          },
+          {
+            "name": "raydiumSolAmount",
+            "type": "u64"
+          },
+          {
+            "name": "raydiumTokenAmount",
+            "type": "u64"
+          },
+          {
+            "name": "platformTreasury",
+            "type": "publicKey"
+          },
+          {
+            "name": "platformWallet",
+            "type": "publicKey"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u64",
+                8
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "BondingCurve",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "realTokenReserves",
+            "type": "u64"
+          },
+          {
+            "name": "realSolReserves",
+            "type": "u64"
+          },
+          {
+            "name": "currentSolInvested",
+            "type": "u64"
+          },
+          {
+            "name": "complete",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                6
+              ]
+            }
+          },
+          {
+            "name": "creator",
+            "type": "publicKey"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "CreateEvent",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "uri",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "mint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "bondingCurve",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "creator",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "virtualTokenReserves",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "virtualSolReserves",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "realTokenReserves",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "tokenTotalSupply",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "TradeEvent",
+      "fields": [
+        {
+          "name": "mint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "solAmount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "tokenAmount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "isBuy",
+          "type": "bool",
+          "index": false
+        },
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "virtualSolReserves",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "virtualTokenReserves",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "realSolReserves",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "realTokenReserves",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "bondingCurve",
+          "type": "publicKey",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "SetCreatorEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "mint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "bondingCurve",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "creator",
+          "type": "publicKey",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "SetMetaplexCreatorEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "mint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "bondingCurve",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "metadata",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "creator",
+          "type": "publicKey",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "CompleteEvent",
+      "fields": [
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "mint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "bondingCurve",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "UpdateGlobalAuthorityEvent",
+      "fields": [
+        {
+          "name": "global",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "authority",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "newAuthority",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "NotAuthorized",
+      "msg": "The given account is not authorized to execute this instruction."
+    },
+    {
+      "code": 6001,
+      "name": "AlreadyInitialized",
+      "msg": "The program is already initialized."
+    },
+    {
+      "code": 6002,
+      "name": "TooMuchSolRequired",
+      "msg": "slippage: Too much SOL required to buy the given amount of tokens."
+    },
+    {
+      "code": 6003,
+      "name": "TooLittleSolReceived",
+      "msg": "slippage: Too little SOL received to sell the given amount of tokens."
+    },
+    {
+      "code": 6004,
+      "name": "MintDoesNotMatchBondingCurve",
+      "msg": "The mint does not match the bonding curve."
+    },
+    {
+      "code": 6005,
+      "name": "BondingCurveComplete",
+      "msg": "The bonding curve has completed and liquidity migrated to raydium."
+    },
+    {
+      "code": 6006,
+      "name": "BondingCurveNotComplete",
+      "msg": "The bonding curve has not completed."
+    },
+    {
+      "code": 6007,
+      "name": "NotInitialized",
+      "msg": "The program is not initialized."
+    },
+    {
+      "code": 6008,
+      "name": "WithdrawTooFrequent",
+      "msg": "Withdraw too frequent"
+    },
+    {
+      "code": 6009,
+      "name": "NewSizeShouldBeGreaterThanCurrentSize",
+      "msg": "new_size should be > current_size"
+    },
+    {
+      "code": 6010,
+      "name": "AccountTypeNotSupported",
+      "msg": "Account type not supported"
+    },
+    {
+      "code": 6011,
+      "name": "InitialRealTokenReservesShouldBeLessThanTokenTotalSupply",
+      "msg": "initial_real_token_reserves should be less than token_total_supply"
+    },
+    {
+      "code": 6012,
+      "name": "InitialVirtualTokenReservesShouldBeGreaterThanInitialRealTokenReserves",
+      "msg": "initial_virtual_token_reserves should be greater than initial_real_token_reserves"
+    },
+    {
+      "code": 6013,
+      "name": "FeeBasisPointsGreaterThanMaximum",
+      "msg": "fee_basis_points greater than maximum"
+    },
+    {
+      "code": 6014,
+      "name": "AllZerosWithdrawAuthority",
+      "msg": "Withdraw authority cannot be set to System Program ID"
+    },
+    {
+      "code": 6015,
+      "name": "PoolMigrationFeeShouldBeLessThanFinalRealSolReserves",
+      "msg": "pool_migration_fee should be less than final_real_sol_reserves"
+    },
+    {
+      "code": 6016,
+      "name": "PoolMigrationFeeShouldBeGreaterThanCreatorFeePlusMaxMigrateFees",
+      "msg": "pool_migration_fee should be greater than creator_fee + MAX_MIGRATE_FEES"
+    },
+    {
+      "code": 6017,
+      "name": "DisabledWithdraw",
+      "msg": "Migrate instruction is disabled"
+    },
+    {
+      "code": 6018,
+      "name": "DisabledMigrate",
+      "msg": "Migrate instruction is disabled"
+    },
+    {
+      "code": 6019,
+      "name": "InvalidCreator",
+      "msg": "Invalid creator pubkey"
+    },
+    {
+      "code": 6020,
+      "name": "BuyZeroAmount",
+      "msg": "Buy zero amount"
+    },
+    {
+      "code": 6021,
+      "name": "NotEnoughTokensToBuy",
+      "msg": "Not enough tokens to buy"
+    },
+    {
+      "code": 6022,
+      "name": "SellZeroAmount",
+      "msg": "Sell zero amount"
+    },
+    {
+      "code": 6023,
+      "name": "NotEnoughTokensToSell",
+      "msg": "Not enough tokens to sell"
+    },
+    {
+      "code": 6024,
+      "name": "Overflow",
+      "msg": "Overflow"
+    },
+    {
+      "code": 6025,
+      "name": "Truncation",
+      "msg": "Truncation"
+    },
+    {
+      "code": 6026,
+      "name": "DivisionByZero",
+      "msg": "Division by zero"
+    },
+    {
+      "code": 6027,
+      "name": "NotEnoughRemainingAccounts",
+      "msg": "Not enough remaining accounts"
+    },
+    {
+      "code": 6028,
+      "name": "AllFeeRecipientsShouldBeNonZero",
+      "msg": "All fee recipients should be non-zero"
+    },
+    {
+      "code": 6029,
+      "name": "UnsortedNotUniqueFeeRecipients",
+      "msg": "Unsorted or not unique fee recipients"
+    },
+    {
+      "code": 6030,
+      "name": "CreatorShouldNotBeZero",
+      "msg": "Creator should not be zero"
+    },
+    {
+      "code": 6031,
+      "name": "StartTimeInThePast",
+      "msg": "Start time is in the past"
+    },
+    {
+      "code": 6032,
+      "name": "EndTimeInThePast",
+      "msg": "End time is in the past"
+    },
+    {
+      "code": 6033,
+      "name": "EndTimeBeforeStartTime",
+      "msg": "End time should be before start time"
+    },
+    {
+      "code": 6034,
+      "name": "TimeRangeTooLarge",
+      "msg": "Time range too large"
+    },
+    {
+      "code": 6035,
+      "name": "EndTimeBeforeCurrentDay",
+      "msg": "End time before current day"
+    },
+    {
+      "code": 6036,
+      "name": "SupplyUpdateForFinishedRange",
+      "msg": "Supply update for finished range"
+    },
+    {
+      "code": 6037,
+      "name": "DayIndexAfterEndIndex",
+      "msg": "Day index after end index"
+    },
+    {
+      "code": 6038,
+      "name": "DayInActiveRange",
+      "msg": "Day in active range"
+    },
+    {
+      "code": 6039,
+      "name": "InvalidIncentiveMint",
+      "msg": "Invalid incentive mint"
+    },
+    {
+      "code": 6040,
+      "name": "InsufficientFunds",
+      "msg": "Insufficient funds"
+    },
+    {
+      "code": 6041,
+      "name": "FeeCalculationError",
+      "msg": "Fee calculation error - invalid fee distribution"
+    },
+    {
+      "code": 6042,
+      "name": "SlippageExceeded",
+      "msg": "Slippage exceeded user limit"
+    }
+  ],
+  "metadata": {
+    2vxgwXFWX623e4TimDmpiNm87BYZs5deQEhRzoZPHVrc
+  }
+}

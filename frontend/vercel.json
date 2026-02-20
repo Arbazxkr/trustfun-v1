@@ -1,0 +1,7 @@
+{
+    "functions": {
+        "app/trade/[address]/opengraph-image/route.js": {
+            "includeFiles": "public/**"
+        }
+    }
+}

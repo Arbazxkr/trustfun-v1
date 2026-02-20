@@ -1,0 +1,238 @@
+# Dependencies
+node_modules/
+*/node_modules/
+frontend/node_modules/
+backend/node_modules/
+test/node_modules/
+
+# Build artifacts
+target/
+dist/
+frontend/dist/
+backend/dist/
+.cache/
+build/
+frontend/.next/
+.vercel
+
+# Large files and binaries
+solana-release/
+charting_library-master/
+solanafromgit/
+*.rlib
+*.dylib
+*.so
+*.wasm
+*.dll
+*.tar.bz2
+*.zip
+*.tar.gz
+*.rar
+
+# Logs and temporary files
+*.
+*.tmp
+*.temp
+/
+*.pid
+*.seed
+*.pid.lock
+
+# Environment files
+.env
+.env.local
+.env.production
+.env.development
+.env.test
+.env.staging
+*.env
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Local Netlify folder
+.netlify
+
+# Ignore BFG Repo-Cleaner utility
+bfg.jar
+
+# Ignore large binaries and archives
+solana-release/
+solana-release-aarch64-apple-darwin.tar.bz2
+frontend/dist/
+backend/programs/Trustfun/solana-sdk.tar.bz2
+render-cli.zip
+test-ledger/
+
+# Keypairs and secrets
+*keypair*.json
+*-keypair*.json
+wallet-keypair*.json
+Trustfun-keypair.json
+program-keypair.json
+backend/scripts/Trustfun-metadata-authority.json
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+*.backup
+*.bak
+*.old
+*.orig
+
+# Coverage reports
+coverage/
+*.lcov
+.nyc_output/
+
+# Sentry Config File
+.env.sentry-build-plugin
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache (https://parceljs.org/)
+.parcel-cache
+
+# Next.js build output
+.next
+
+# Nuxt.js build / generate output
+.nuxt
+dist
+
+# Gatsby files
+.cache/
+public
+
+# Storybook build outputs
+.out
+.storybook-out
+
+# Temporary folders
+tmp/
+temp/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local development
+.local
+local/
+
+# Test files
+test-results/
+playwright-report/
+test-results.xml
+
+# Solana specific
+test-ledger/
+.anchor/
+anchor.toml.local
+
+# Trustfun specific (if any cached data)
+Trustfun*/
+_DataURI/
+
+# Large data files
+*.csv
+*.json.bak
+mock-data-large/
+
+# API keys and sensitive configs
+config/local.js
+config/production.js
+config/development.js
+secrets/
+
+# Trustfundev specific
+# Ignore any local development files
+dev/
+development/
+local-dev/
+
+# Ignore any deployment artifacts
+deploy/
+deployment/
+*.deploy
+
+# Ignore any test data
+test-data/
+test-output/
+*.test.json
+
+# Ignore any temporary analysis files
+analysis/
+reports/
+*.report
+
+# Ignore any local configuration overrides
+config.local.js
+settings.local.js
+
+# Ignore pumpfun folder
+pump.fun*/
+
+*.log
+
+IMG_4250.PNG
+
+# Ignored private key files
+4DKWyC4ocm8mayrQ19YBzzfKyUx2FAFiBSjs7hVgaoBj.json
+buffer1.json
+buffer2.json
+trustx-correct-final.json
+trustx-correct.json
+trustx-dex-final.json
+trustx-final.json
+trustx-platform.json
+trustx-simple.json

@@ -1,0 +1,202 @@
+---
+alwaysApply: true
+---
+# Fix Existing Services Rule
+
+## Core Principle: Always Fix, Never Replace
+
+### Critical Requirements
+- **NEVER create new services** when asked to fix existing functionality
+- **ALWAYS modify existing services** to address issues or add features
+- **PRESERVE existing service architecture** and patterns
+- **MAINTAIN backward compatibility** when making changes
+
+### When User Says "Fix" or "Update"
+- **MANDATORY**: Identify and modify the existing service that handles the functionality
+- **PROHIBITED**: Creating new services, files, or components with similar names
+- **REQUIRED**: Update the existing service to resolve the issue
+- **MAINTAIN**: Keep the same service name, file path, and API structure
+
+### Service Identification Process
+1. **Search Existing Services**: Use codebase search to find existing services that handle the functionality
+2. **Read Current Implementation**: Understand how the existing service works
+3. **Identify the Issue**: Determine what needs to be fixed in the existing service
+4. **Modify Existing Service**: Make changes to the existing service file
+5. **Test Integration**: Ensure the modified service integrates properly with existing code
+
+### Prohibited Actions
+- ❌ Creating new service files when existing ones handle the functionality
+- ❌ Duplicating existing services with different names
+- ❌ Creating "enhanced" or "improved" versions of existing services
+- ❌ Adding new services that overlap with existing functionality
+- ❌ Renaming existing services to "fix" them
+- ❌ Creating wrapper services around existing services
+
+### Required Actions
+- ✅ **ALWAYS** modify the existing service file
+- ✅ **PRESERVE** the existing service name and structure
+- ✅ **MAINTAIN** existing API contracts and interfaces
+- ✅ **UPDATE** existing service to fix issues or add features
+- ✅ **ENSURE** backward compatibility with existing integrations
+- ✅ **TEST** that existing code still works with the modified service
+
+### Service Modification Guidelines
+- **Incremental Changes**: Make small, focused changes to existing services
+- **Preserve Interfaces**: Keep existing function signatures and API contracts
+- **Maintain Patterns**: Follow existing code patterns and conventions
+- **Update Documentation**: Update comments and documentation within the existing service
+- **Error Handling**: Improve error handling within the existing service
+- **Performance**: Optimize existing service without changing its structure
+
+### Exception Cases
+The only acceptable reasons to create a new service are:
+1. **Completely New Functionality**: The requested feature has no existing service
+2. **User Explicitly Requests**: User specifically asks to create a new service
+3. **Architectural Separation**: Clear separation of concerns requires a new service
+4. **Legacy Replacement**: Replacing deprecated services with modern implementations
+
+### Service Discovery Process
+When asked to fix something:
+1. **Search for existing services** that handle the functionality
+2. **Read the existing service** to understand current implementation
+3. **Identify what needs to be fixed** in the existing service
+4. **Modify the existing service** to resolve the issue
+5. **Verify integration** with existing code
+
+### Quality Assurance
+- **No Service Duplication**: Never create services that duplicate existing functionality
+- **Consistent Architecture**: Maintain the existing service architecture
+- **Proper Integration**: Ensure modified services work with existing integrations
+- **Code Reuse**: Leverage existing service patterns and utilities
+- **Maintainability**: Keep the codebase clean and maintainable
+
+### Examples of Correct Behavior
+- **Fix WebSocket Service**: Modify existing `websocket.js` service instead of creating `enhanced-websocket.js`
+- **Update NATS Service**: Modify existing `natsService.js` instead of creating `newNatsService.js`
+- **Improve Trading Service**: Update existing `tradingService.js` instead of creating `advancedTradingService.js`
+- **Fix Authentication**: Modify existing `authService.js` instead of creating `newAuthService.js`
+
+### Examples of Prohibited Behavior
+- ❌ Creating `enhancedWebSocketService.js` when `websocket.js` exists
+- ❌ Creating `newNatsService.js` when `natsService.js` exists
+- ❌ Creating `advancedTradingService.js` when `tradingService.js` exists
+- ❌ Creating `improvedAuthService.js` when `authService.js` exists
+
+### Implementation Checklist
+Before making any changes:
+- [ ] **Search** for existing services that handle the functionality
+- [ ] **Read** the existing service implementation
+- [ ] **Understand** the current architecture and patterns
+- [ ] **Identify** what needs to be fixed or improved
+- [ ] **Modify** the existing service to address the issue
+- [ ] **Test** that existing integrations still work
+- [ ] **Verify** that the fix resolves the original problem
+
+### Error Prevention
+- **Always ask**: "What existing service handles this functionality?"
+- **Always search**: Use codebase search to find existing services
+- **Always read**: Understand the existing implementation before making changes
+- **Always modify**: Update the existing service instead of creating new ones
+- **Always test**: Ensure the modified service works with existing code
+
+## Purpose
+This rule ensures that the codebase remains clean, maintainable, and follows the principle of fixing existing services rather than creating duplicate or overlapping services. It prevents service proliferation and maintains architectural consistency.# Fix Existing Services Rule
+
+## Core Principle: Always Fix, Never Replace
+
+### Critical Requirements
+- **NEVER create new services** when asked to fix existing functionality
+- **ALWAYS modify existing services** to address issues or add features
+- **PRESERVE existing service architecture** and patterns
+- **MAINTAIN backward compatibility** when making changes
+
+### When User Says "Fix" or "Update"
+- **MANDATORY**: Identify and modify the existing service that handles the functionality
+- **PROHIBITED**: Creating new services, files, or components with similar names
+- **REQUIRED**: Update the existing service to resolve the issue
+- **MAINTAIN**: Keep the same service name, file path, and API structure
+
+### Service Identification Process
+1. **Search Existing Services**: Use codebase search to find existing services that handle the functionality
+2. **Read Current Implementation**: Understand how the existing service works
+3. **Identify the Issue**: Determine what needs to be fixed in the existing service
+4. **Modify Existing Service**: Make changes to the existing service file
+5. **Test Integration**: Ensure the modified service integrates properly with existing code
+
+### Prohibited Actions
+- ❌ Creating new service files when existing ones handle the functionality
+- ❌ Duplicating existing services with different names
+- ❌ Creating "enhanced" or "improved" versions of existing services
+- ❌ Adding new services that overlap with existing functionality
+- ❌ Renaming existing services to "fix" them
+- ❌ Creating wrapper services around existing services
+
+### Required Actions
+- ✅ **ALWAYS** modify the existing service file
+- ✅ **PRESERVE** the existing service name and structure
+- ✅ **MAINTAIN** existing API contracts and interfaces
+- ✅ **UPDATE** existing service to fix issues or add features
+- ✅ **ENSURE** backward compatibility with existing integrations
+- ✅ **TEST** that existing code still works with the modified service
+
+### Service Modification Guidelines
+- **Incremental Changes**: Make small, focused changes to existing services
+- **Preserve Interfaces**: Keep existing function signatures and API contracts
+- **Maintain Patterns**: Follow existing code patterns and conventions
+- **Update Documentation**: Update comments and documentation within the existing service
+- **Error Handling**: Improve error handling within the existing service
+- **Performance**: Optimize existing service without changing its structure
+
+### Exception Cases
+The only acceptable reasons to create a new service are:
+1. **Completely New Functionality**: The requested feature has no existing service
+2. **User Explicitly Requests**: User specifically asks to create a new service
+3. **Architectural Separation**: Clear separation of concerns requires a new service
+4. **Legacy Replacement**: Replacing deprecated services with modern implementations
+
+### Service Discovery Process
+When asked to fix something:
+1. **Search for existing services** that handle the functionality
+2. **Read the existing service** to understand current implementation
+3. **Identify what needs to be fixed** in the existing service
+4. **Modify the existing service** to resolve the issue
+5. **Verify integration** with existing code
+
+### Quality Assurance
+- **No Service Duplication**: Never create services that duplicate existing functionality
+- **Consistent Architecture**: Maintain the existing service architecture
+- **Proper Integration**: Ensure modified services work with existing integrations
+- **Code Reuse**: Leverage existing service patterns and utilities
+- **Maintainability**: Keep the codebase clean and maintainable
+
+### Examples of Correct Behavior
+- **Fix WebSocket Service**: Modify existing `websocket.js` service instead of creating `enhanced-websocket.js`
+- **Update NATS Service**: Modify existing `natsService.js` instead of creating `newNatsService.js`
+- **Improve Trading Service**: Update existing `tradingService.js` instead of creating `advancedTradingService.js`
+- **Fix Authentication**: Modify existing `authService.js` instead of creating `newAuthService.js`
+
+### Examples of Prohibited Behavior
+- ❌ Creating `enhancedWebSocketService.js` when `websocket.js` exists
+- ❌ Creating `newNatsService.js` when `natsService.js` exists
+- ❌ Creating `advancedTradingService.js` when `tradingService.js` exists
+- ❌ Creating `improvedAuthService.js` when `authService.js` exists
+
+### Implementation Checklist
+Before making any changes:
+- [ ] **Search** for existing services that handle the functionality
+- [ ] **Read** the existing service implementation
+- [ ] **Understand** the current architecture and patterns
+- [ ] **Identify** what needs to be fixed or improved
+- [ ] **Modify** the existing service to address the issue
+- [ ] **Test** that existing integrations still work
+- [ ] **Verify** that the fix resolves the original problem
+
+### Error Prevention
+- **Always ask**: "What existing service handles this functionality?"
+- **Always search**: Use codebase search to find existing services
+- **Always read**: Understand the existing implementation before making changes
+- **Always modify**: Update the existing service instead of creating new ones
+- **Always test**: Ensure the modified service works with existing code
+
+## Purpose
+This rule ensures that the codebase remains clean, maintainable, and follows the principle of fixing existing services rather than creating duplicate or overlapping services. It prevents service proliferation and maintains architectural consistency.

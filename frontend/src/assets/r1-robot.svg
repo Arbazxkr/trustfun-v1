@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" width="800" height="900">
+  <defs>
+    <linearGradient id="whiteGloss" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e9eef6"/>
+    </linearGradient>
+    <linearGradient id="accentOrange" x1="0" x2="1">
+      <stop offset="0%" stop-color="#ff9d2f"/>
+      <stop offset="100%" stop-color="#ff7a1a"/>
+    </linearGradient>
+    <radialGradient id="eyeBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9be5ff"/>
+      <stop offset="60%" stop-color="#3ed0ff"/>
+      <stop offset="100%" stop-color="#0ea5ff"/>
+    </radialGradient>
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/>
+      <feOffset in="blur" dx="0" dy="4" result="offset"/>
+      <feMerge>
+        <feMergeNode in="offset"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Transparent background (no rect) -->
+
+  <!-- subtle floor shadow -->
+  <ellipse cx="400" cy="840" rx="160" ry="28" fill="#000" opacity="0.18" />
+
+  <!-- Torso group -->
+  <g id="torso" filter="url(#softShadow)">
+    <rect x="280" y="470" width="240" height="220" rx="40" fill="url(#whiteGloss)" stroke="#c9d3e3" stroke-width="4"/>
+    <rect x="320" y="540" width="160" height="80" rx="18" fill="#0e1523" stroke="#42e0ff" stroke-opacity=".4" stroke-width="3"/>
+    
+  </g>
+
+  <!-- Head group -->
+  <g id="head" filter="url(#softShadow)">
+    <!-- helmet -->
+    <rect x="245" y="220" width="310" height="220" rx="70" fill="url(#whiteGloss)" stroke="#c9d3e3" stroke-width="5"/>
+    <!-- orange side caps -->
+    <rect x="235" y="300" width="40" height="110" rx="22" fill="url(#accentOrange)"/>
+    <rect x="560" y="300" width="40" height="110" rx="22" fill="url(#accentOrange)"/>
+    <!-- faceplate -->
+    <rect x="290" y="280" width="220" height="120" rx="28" fill="#0b101a" stroke="#1aa7f0" stroke-opacity=".35" stroke-width="3"/>
+    <!-- eyes -->
+    <g id="eyes">
+      <circle cx="360" cy="340" r="30" fill="url(#eyeBlue)"/>
+      <circle cx="360" cy="340" r="14" fill="#0f5ec8"/>
+      <circle cx="440" cy="340" r="30" fill="url(#eyeBlue)"/>
+      <circle cx="440" cy="340" r="14" fill="#0f5ec8"/>
+    </g>
+    <!-- small antenna notch -->
+    <rect x="390" y="210" width="20" height="24" rx="6" fill="url(#accentOrange)"/>
+  </g>
+
+  <!-- Left Arm group -->
+  <g id="armLeft" filter="url(#softShadow)">
+    <rect x="225" y="520" width="60" height="160" rx="28" fill="url(#whiteGloss)" stroke="#c9d3e3" stroke-width="4"/>
+    <circle cx="255" cy="685" r="26" fill="#0e1523" stroke="#c9d3e3" stroke-width="4"/>
+    <rect x="232" y="682" width="46" height="14" rx="7" fill="url(#accentOrange)"/>
+  </g>
+
+  <!-- Right Arm group (raised / waving) -->
+  <g id="armRight" transform="translate(0,-60) rotate(12 560 540)" filter="url(#softShadow)">
+    <rect x="515" y="460" width="60" height="160" rx="28" fill="url(#whiteGloss)" stroke="#c9d3e3" stroke-width="4"/>
+    <!-- three-fingered hand -->
+    <g transform="translate(0,-20)">
+      <circle cx="545" cy="610" r="26" fill="#0e1523" stroke="#c9d3e3" stroke-width="4"/>
+      <rect x="532" y="606" width="26" height="10" rx="5" fill="url(#accentOrange)"/>
+      <rect x="546" y="590" width="10" height="18" rx="5" fill="url(#accentOrange)"/>
+      <rect x="558" y="596" width="10" height="16" rx="5" fill="url(#accentOrange)"/>
+    </g>
+  </g>
+
+  <!-- Legs group -->
+  <g id="legs" filter="url(#softShadow)">
+    <rect x="315" y="700" width="70" height="120" rx="18" fill="url(#whiteGloss)" stroke="#c9d3e3" stroke-width="4"/>
+    <rect x="415" y="700" width="70" height="120" rx="18" fill="url(#whiteGloss)" stroke="#c9d3e3" stroke-width="4"/>
+    <rect x="300" y="810" width="100" height="22" rx="10" fill="url(#accentOrange)"/>
+    <rect x="400" y="810" width="100" height="22" rx="10" fill="url(#accentOrange)"/>
+  </g>
+</svg>
+

@@ -1,0 +1,789 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Orbitron:wght@400;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  min-height: 100vh;
+  background: #050505;
+  /* L3 Theme Dark Background */
+  color: #e5e7eb;
+  /* text-gray-200 */
+  font-family: 'Inter', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Times New Roman', serif;
+  /* L3 Theme Serif */
+}
+
+/* Mobile viewport fix */
+html {
+  /* allow document to grow beyond viewport for scrolling */
+  overflow-x: hidden;
+  min-height: 100%;
+}
+
+body {
+  /* do not lock body height; let content define total height */
+  overflow-x: hidden;
+  min-height: 100%;
+}
+
+/* Add padding for mobile bottom bar */
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: 80px;
+    /* Space for bottom bar */
+  }
+
+  #root {
+    min-height: calc(100vh - 80px);
+  }
+
+  /* Safe area for devices with home indicators */
+  .bottom-bar {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Bottom bar slide-in animation */
+@keyframes bottomBarSlideIn {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-bottom-bar-slide-in {
+  animation: bottomBarSlideIn 0.5s ease-out forwards;
+}
+
+body {
+  margin: 0;
+  background-color: #000;
+  /* remove dotted grid to reduce flicker on refresh; let pages draw backgrounds */
+  /* background-image: radial-gradient(#1f1f1f 1px, transparent 1px); */
+  /* background-size: 20px 20px; */
+  min-height: 100vh;
+}
+
+.navbar {
+  background-color: #181818;
+  background-image: none;
+  backdrop-filter: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for specific elements */
+.scrollbar-hide,
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* Internet Explorer 10+ */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  /* Safari and Chrome */
+}
+
+::selection {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+/* Remove glass, neon, and shadow utilities */
+/* .glass, .shadow-neon, .border-neon, .btn-neon, .input-neon, etc. are now removed */
+
+.text-primary {
+  color: #FFFFFF;
+}
+
+.text-secondary {
+  color: #B0B0B0;
+}
+
+/* Remove all other custom neon utilities */
+/* .glass, .shadow-neon, .border-neon, .btn-neon, .input-neon, etc. are now removed */
+
+/* New button styles */
+
+/* Force toast notifications to appear above everything */
+[data-sonner-toaster] {
+  z-index: 2147483647 !important;
+}
+
+[data-sonner-toast] {
+  z-index: 2147483647 !important;
+}
+
+/* React Hot Toast specific overrides */
+[data-react-hot-toast] {
+  z-index: 2147483647 !important;
+}
+
+[data-react-hot-toast]>div {
+  z-index: 2147483647 !important;
+}
+
+/* Force all toast containers to highest z-index */
+div[style*="z-index"] {
+  z-index: 2147483647 !important;
+}
+
+/* Force react-hot-toast to appear above everything */
+div[data-react-hot-toast] {
+  z-index: 2147483647 !important;
+}
+
+div[data-react-hot-toast]>div {
+  z-index: 2147483647 !important;
+}
+
+/* Target the specific toast container */
+div[data-react-hot-toast]>div>div {
+  z-index: 2147483647 !important;
+}
+
+/* Force toast to appear above header */
+div[data-react-hot-toast] * {
+  z-index: 2147483647 !important;
+}
+
+/* Additional toast overrides */
+.toast-container {
+  z-index: 2147483647 !important;
+}
+
+.toast-notification {
+  z-index: 2147483647 !important;
+}
+
+/* Force any element with toast-related classes to highest z-index */
+[class*="toast"] {
+  z-index: 2147483647 !important;
+}
+
+
+.btn-neon-green {
+  background: #66FF99;
+  color: #000;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  box-shadow: 0 0 8px #66FF99, 0 0 16px #66FF99;
+  transition: box-shadow 0.2s, background 0.2s, color 0.2s;
+}
+
+.btn-neon-green:hover {
+  background: #66FF99;
+  color: #000;
+  box-shadow: 0 0 16px #66FF99, 0 0 32px #66FF99;
+}
+
+.btn-sell {
+  @apply text-red-400 border-red-400 bg-black hover:bg-red-400/10 transition-all duration-200 font-semibold rounded-lg border-2 px-4 py-2;
+}
+
+.bg-neon {
+  background: #66FF99 !important;
+}
+
+.pulse-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.pulse-bg::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(102, 255, 153, 0.10) 0%, rgba(102, 255, 153, 0.04) 60%, transparent 100%);
+  transform: translate(-50%, -50%);
+  animation: pulseGlow 2.5s infinite alternate;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Enhanced pulse animation for the logo */
+@keyframes enhancedPulse {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-enhanced-pulse {
+  animation: enhancedPulse 2s ease-in-out infinite;
+}
+
+/* Header slide-in animation */
+@keyframes headerSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-header-slide-in {
+  animation: headerSlideIn 0.5s ease-out;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Gradient text animation */
+@keyframes gradientShift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Beautiful Toast Animations */
+@keyframes toastSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(100%) scale(0.8);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toastSlideOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(100%) scale(0.8);
+  }
+}
+
+@keyframes toastGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 8px 32px rgba(34, 211, 238, 0.15), 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 12px 48px rgba(34, 211, 238, 0.25), 0 6px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@keyframes successGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 8px 32px rgba(102, 255, 153, 0.15), 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 12px 48px rgba(102, 255, 153, 0.25), 0 6px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@keyframes errorGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 8px 32px rgba(255, 107, 107, 0.15), 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 12px 48px rgba(255, 107, 107, 0.25), 0 6px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Toast animation classes */
+.toast-animate-in {
+  animation: toastSlideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.toast-animate-out {
+  animation: toastSlideOut 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.toast-glow {
+  animation: toastGlow 2s ease-in-out infinite;
+}
+
+.toast-success-glow {
+  animation: successGlow 2s ease-in-out infinite;
+}
+
+.toast-error-glow {
+  animation: errorGlow 2s ease-in-out infinite;
+}
+
+/* Enhanced toast styling */
+.glass-toast {
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  background: rgba(16, 17, 18, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.glass-toast::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0.02) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.animate-gradient-shift {
+  animation: gradientShift 3s ease infinite;
+  background-size: 200% 200%;
+}
+
+/* Enhanced Pulse Page Header Animations */
+@keyframes pulseText {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-text span {
+  display: inline-block;
+  animation: pulseText 2s ease-in-out infinite;
+}
+
+.animate-pulse-text span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.animate-pulse-text span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+@keyframes glowText {
+
+  0%,
+  100% {
+    text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor;
+  }
+
+  50% {
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+  }
+}
+
+.animate-glow-text span {
+  display: inline-block;
+  animation: glowText 2s ease-in-out infinite;
+}
+
+.animate-glow-text span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.animate-glow-text span:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.animate-glow-text span:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes shimmerText {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-shimmer-text {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  background-size: 200% 100%;
+  animation: shimmerText 2s infinite;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.animate-shimmer-text span {
+  display: inline-block;
+  animation: shimmerText 2s infinite;
+}
+
+/* Hide number input spinners globally */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+input[type=number] {
+  -moz-appearance: textfield !important;
+  appearance: textfield !important;
+}
+
+/* Additional specificity for Tailwind forms plugin */
+.form-input[type=number]::-webkit-inner-spin-button,
+.form-input[type=number]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.form-input[type=number],
+input[type="number"] {
+  -moz-appearance: textfield !important;
+  appearance: textfield !important;
+}
+
+/* Hide recharts default active bar background by making it black */
+.recharts-bar-rectangle.recharts-active-background {
+  fill: #101112 !important;
+  display: block !important;
+}
+
+/* Custom animations for Explorer pages */
+@keyframes glitch {
+
+  0%,
+  100% {
+    transform: translate(0);
+  }
+
+  20% {
+    transform: translate(-2px, 2px);
+  }
+
+  40% {
+    transform: translate(-2px, -2px);
+  }
+
+  60% {
+    transform: translate(2px, 2px);
+  }
+
+  80% {
+    transform: translate(2px, -2px);
+  }
+}
+
+@keyframes powerUp {
+
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    box-shadow: 0 0 20px rgba(255, 165, 0, 0.3);
+  }
+
+  25% {
+    transform: scale(1.02) rotate(0.5deg);
+    box-shadow: 0 0 30px rgba(255, 165, 0, 0.5);
+  }
+
+  50% {
+    transform: scale(1.05) rotate(-0.5deg);
+    box-shadow: 0 0 40px rgba(255, 165, 0, 0.7);
+  }
+
+  75% {
+    transform: scale(1.02) rotate(0.5deg);
+    box-shadow: 0 0 30px rgba(255, 165, 0, 0.5);
+  }
+}
+
+@keyframes cyberpunkGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3), 0 0 40px rgba(0, 255, 255, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.5), 0 0 60px rgba(0, 255, 255, 0.2);
+  }
+}
+
+@keyframes gamingPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes neonFlicker {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+
+  75% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes cyberpunkScan {
+  0% {
+    background-position: -100% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes gamingPowerUp {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Futuristic Pulse1 Animations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateX(-50%) scale(0.8);
+    box-shadow: 0 0 4px #8bfff1, 0 0 8px #8bfff1, 0 0 12px #8bfff1;
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.2);
+    box-shadow: 0 0 8px #8bfff1, 0 0 16px #8bfff1, 0 0 24px #8bfff1;
+  }
+}
+
+.animate-sparkle {
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+/* Global number input spinner removal - highest priority */
+* input[type=number]::-webkit-inner-spin-button,
+* input[type=number]::-webkit-outer-spin-button,
+* .form-input[type=number]::-webkit-inner-spin-button,
+* .form-input[type=number]::-webkit-outer-spin-button,
+* input[type="number"]::-webkit-inner-spin-button,
+* input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+* input[type=number],
+* .form-input[type=number],
+* input[type="number"] {
+  -moz-appearance: textfield !important;
+  appearance: textfield !important;
+}
+
+/* Force remove spinners with maximum specificity */
+html body * input[type=number]::-webkit-inner-spin-button,
+html body * input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Additional comprehensive spinner removal for all possible selectors */
+html body * input[type="number"]::-webkit-inner-spin-button,
+html body * input[type="number"]::-webkit-outer-spin-button,
+html body * .form-input[type="number"]::-webkit-inner-spin-button,
+html body * .form-input[type="number"]::-webkit-outer-spin-button,
+html body * input[type=number]::-webkit-inner-spin-button,
+html body * input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Ensure all number inputs have textfield appearance */
+html body * input[type="number"],
+html body * input[type=number],
+html body * .form-input[type="number"] {
+  -moz-appearance: textfield !important;
+  appearance: textfield !important;
+}
